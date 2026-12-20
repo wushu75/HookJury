@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Hook Jury · Privacy notice</title>
+  <title>Hook Jury · Draft privacy notice</title>
   <meta name="theme-color" content="#171723">
   <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9Ikhvb2sgSnVyeSI+CiAgPHJlY3Qgd2lkdGg9IjUxMiIgaGVpZ2h0PSI1MTIiIHJ4PSIxMTIiIGZpbGw9IiM2OTU3RjUiLz4KICA8Y2lyY2xlIGN4PSIyNTYiIGN5PSIyNTYiIHI9IjE1MCIgZmlsbD0iI0Q3RkY0RiIgc3Ryb2tlPSIjMTcxNzIzIiBzdHJva2Utd2lkdGg9IjE4Ii8+CiAgPHBhdGggZD0iTTIyMCAxODAgTDM0MCAyNTYgTDIyMCAzMzIgWiIgZmlsbD0iIzE3MTcyMyIgc3Ryb2tlPSIjMTcxNzIzIiBzdHJva2Utd2lkdGg9IjE2IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgPGNpcmNsZSBjeD0iMzkyIiBjeT0iMTIwIiByPSIzNCIgZmlsbD0iI0ZGNzY2QiIgc3Ryb2tlPSIjMTcxNzIzIiBzdHJva2Utd2lkdGg9IjEyIi8+Cjwvc3ZnPg==" type="image/svg+xml">
   <style>
@@ -204,65 +204,66 @@ footer.site nav { display: flex; gap: 16px; }
 </style>
 </head>
 <body>
-  <div class="preview-note" id="preview-note" role="note">Static preview of the Hook Jury landing page. The app isn't deployed yet, so sign-up and account buttons don't lead anywhere.</div>
+  <div class="preview-note" id="preview-note" role="note">Hook Jury isn't live yet. This is a draft of the privacy notice planned for launch.</div>
   <header class="topbar"><div class="inner">
     <a class="brand" href="index.html"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9Ikhvb2sgSnVyeSI+CiAgPHJlY3Qgd2lkdGg9IjUxMiIgaGVpZ2h0PSI1MTIiIHJ4PSIxMTIiIGZpbGw9IiM2OTU3RjUiLz4KICA8Y2lyY2xlIGN4PSIyNTYiIGN5PSIyNTYiIHI9IjE1MCIgZmlsbD0iI0Q3RkY0RiIgc3Ryb2tlPSIjMTcxNzIzIiBzdHJva2Utd2lkdGg9IjE4Ii8+CiAgPHBhdGggZD0iTTIyMCAxODAgTDM0MCAyNTYgTDIyMCAzMzIgWiIgZmlsbD0iIzE3MTcyMyIgc3Ryb2tlPSIjMTcxNzIzIiBzdHJva2Utd2lkdGg9IjE2IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgPGNpcmNsZSBjeD0iMzkyIiBjeT0iMTIwIiByPSIzNCIgZmlsbD0iI0ZGNzY2QiIgc3Ryb2tlPSIjMTcxNzIzIiBzdHJva2Utd2lkdGg9IjEyIi8+Cjwvc3ZnPg==" alt="" width="32" height="32">Hook Jury</a>
     <nav aria-label="Main"><a href="index.html">Home</a></nav>
   </div></header>
   <main id="main">
-    <h1>Privacy notice</h1>
-    <p class="muted">Plain-language summary of how Hook Jury handles your data. Last updated: December 2026.</p>
+    <h1>Draft privacy notice</h1>
+    <p class="notice warn"><strong>Not in effect yet.</strong> Hook Jury hasn't launched. This page describes how we plan to handle data in the live service. We'll update it, and stop calling it a draft, only once these practices are actually in place with our hosting, storage and payment providers.</p>
+    <p class="muted">Last updated: December 2026.</p>
 
-    <h2>The short version</h2>
+    <h2>The local prototype today</h2>
     <ul>
-      <li>Tests are <strong>unlisted</strong>. Anyone who has a test's link can watch its clips and vote. No one else can find it.</li>
-      <li>Clips are stored privately and encrypted, and are only played through links that expire after a few minutes. They are never public or searchable.</li>
-      <li>Clips are <strong>deleted automatically</strong> when voting closes, or 7 days after upload at the latest. Creators can delete them sooner.</li>
-      <li>We never use videos, votes or comments for AI training or advertising, and we never sell data. We don't use ad trackers or analytics trackers.</li>
+      <li>The <a href="../../mvp/index.html">prototype</a> runs entirely in your browser. It has no accounts and doesn't upload clips, publish polls, send links or collect votes from other people.</li>
+      <li>Clips you choose are played from your own device and aren't saved. A small amount of text, such as your test title and demo votes, is kept in your browser's local storage so the demo survives a reload. The prototype's "Clear local demo data" button removes it.</li>
+      <li>It has no analytics or ad trackers. GitHub Pages, which hosts these pages, may keep its own server logs.</li>
+    </ul>
+
+    <h2>What we plan for the live service</h2>
+    <h3>In short</h3>
+    <ul>
+      <li>Tests will be <strong>unlisted</strong>. Anyone who has a test's link will be able to watch its clips and vote. Nobody else should be able to find it.</li>
+      <li>Clips will be kept in private storage and played only through links that expire after a few minutes. They won't be made public or searchable.</li>
+      <li>Clips will be <strong>deleted automatically</strong> when voting closes, or 7 days after upload at the latest. Creators will be able to delete them sooner.</li>
+      <li>We don't plan to use videos, votes or comments for AI training or advertising, to sell data, or to use ad or analytics trackers.</li>
       <li>We can't stop people who have a link from taking screenshots or recording their screen.</li>
     </ul>
 
-    <h2>What we store</h2>
     <h3>Creators</h3>
+    <p>We plan to store:</p>
     <ul>
-      <li>Your email address and a salted hash of your password (never the password itself).</li>
-      <li>Your tests: title, voting window, private labels and notes, and the uploaded clips while voting is open.</li>
-      <li>A count of tests you published each month, so we can apply plan limits.</li>
-      <li>If you subscribe: your Stripe customer and subscription IDs and the subscription status. Card details are handled by Stripe and never reach our servers.</li>
-      <li>A login session cookie.</li>
+      <li>your email address and a salted hash of your password (never the password itself)</li>
+      <li>your tests: title, voting window, private labels and notes, and the uploaded clips while voting is open</li>
+      <li>a count of tests you publish each month, to apply plan limits</li>
+      <li>if you subscribe, your payment provider's customer and subscription IDs and status. Card details would be handled by the payment provider.</li>
+      <li>a login session cookie</li>
     </ul>
+
     <h3>Voters</h3>
-    <ul>
-      <li>Your vote and your optional reason. Creators see totals and reasons, but never who voted.</li>
-      <li>A random cookie on your browser that helps prevent repeat votes. We store it only in a scrambled (hashed) form that is different for every test. We don't store your IP address with your vote and we don't use device fingerprinting. Clearing your cookies or using another browser lets you vote again, so this protection is best-effort.</li>
-    </ul>
+    <p>We plan to store your vote and optional reason. Creators would see totals and reasons, but not who voted. To discourage repeat votes, we plan to use a random cookie stored only in a hashed form, without storing IP addresses with votes and without device fingerprinting. This would be best-effort, because clearing cookies or switching browsers would allow another vote.</p>
+
     <h3>Clip metadata</h3>
-    <p>Every uploaded clip is re-written on our server with its metadata removed, including GPS location, device model and recording dates. The original upload is deleted right after processing.</p>
+    <p>We plan to rewrite every uploaded clip with its metadata removed, including GPS location, device model and recording dates, and to delete the original upload right after processing.</p>
 
-    <h2>How long we keep it</h2>
+    <h3>Retention</h3>
+    <p>Proposed periods, which may change before launch:</p>
     <ul>
-      <li><strong>Clips:</strong> deleted when voting closes (when its time runs out, or when you close it), or 7 days after upload, whichever comes first. Clips in unpublished drafts are deleted after 24 hours.</li>
-      <li><strong>Votes and reasons:</strong> on the Free plan, deleted 30 days after a test closes. On the Creator plan, kept until you delete the test or your account. If you downgrade, the Free plan's 30-day window starts again.</li>
+      <li><strong>Clips:</strong> deleted when voting closes or 7 days after upload, whichever comes first. Clips in unpublished drafts would be deleted after 24 hours.</li>
+      <li><strong>Votes and reasons:</strong> deleted 30 days after a test closes on the Free plan, or kept until you delete them on the paid plan.</li>
       <li><strong>Accounts:</strong> kept until you delete them.</li>
-      <li><strong>Server logs:</strong> short-lived operational logs from our hosting provider. We don't log the contents of clips, votes or comments.</li>
     </ul>
 
-    <h2>Your controls</h2>
-    <ul>
-      <li>Close a test at any time. This stops voting and deletes its clips immediately.</li>
-      <li>Delete a test at any time. This removes its clips, votes and comments.</li>
-      <li>Delete your account from the Account page. This removes everything above and cancels any subscription. Stripe keeps billing records that it is legally required to keep.</li>
-    </ul>
+    <h3>Your controls</h3>
+    <p>We plan to let you close a test, which would stop voting and delete its clips, and to let you delete a test or your whole account at any time. Deleting an account would also cancel any subscription. Payment providers may keep records they're legally required to keep.</p>
 
-    <h2>Security</h2>
-    <p>All traffic is encrypted with HTTPS. Clips are encrypted at rest in private object storage, and the database is stored on encrypted disks. Every request for a test or its results is checked on our servers to confirm it comes from the owner.</p>
-
-    <h2>Service providers</h2>
-    <p>We use a hosting provider, a private object-storage provider and Stripe for payments. They process data only to run Hook Jury for us.</p>
+    <h3>Security</h3>
+    <p>We plan to use HTTPS for all traffic, encrypt clips at rest in private storage, keep the database on encrypted disks, and check on our servers that every request for a test or its results comes from its owner.</p>
 
     <h2>Contact</h2>
-    <p>Questions or requests: <span id="privacy-contact">privacy@your-domain.example</span>. Replace this address before launch.</p>
+    <p>Questions or requests: <a href="mailto:tpnymomoh@icloud.com">tpnymomoh@icloud.com</a></p>
   </main>
-  <footer class="site"><div class="inner"><span>Hook Jury · Test the first few seconds before you post.</span><span><a href="privacy.html">Privacy</a></span></div></footer>
+  <footer class="site"><div class="inner"><span>Hook Jury · Test the first few seconds before you post.</span><span><a href="privacy.html">Draft privacy notice</a></span></div></footer>
 </body>
 </html>

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Hook Jury · Pick the opening that makes people stay</title>
-  <meta name="description" content="Compare two or three short-form video openings with quick feedback from people you invite, before you post. Private voting links, no account needed to vote.">
+  <meta name="description" content="Compare two or three short-form video openings with quick feedback from people you invite, before you post. In development: try the local prototype.">
   <meta name="theme-color" content="#171723">
   <!-- TODO(launch): add <link rel="canonical" href="https://YOUR-DOMAIN/"> once the production domain is known. -->
 
@@ -212,12 +212,13 @@ dialog::backdrop { background: rgba(23,23,35,.6); }
 footer.site nav { display: flex; gap: 16px; }
 @media (max-width: 420px) { .landing .topbar nav a[href="#how"] { display: none; } }
 
+.hero-note{color:#fff;font-size:.95rem;margin-top:-4px}
 .preview-note{background:var(--lime);color:var(--ink);border-bottom:2px solid var(--ink);padding:10px 20px;text-align:center;font-weight:700;font-size:.92rem}
 </style>
 </head>
 <body class="landing">
   <a class="skip" href="#main">Skip to content</a>
-  <div class="preview-note" id="preview-note" role="note">Static preview of the Hook Jury landing page. The app isn't deployed yet, so sign-up and account buttons don't lead anywhere.</div>
+  <div class="preview-note" id="preview-note" role="note">Hook Jury isn't live yet. You can try the comparison flow in a local prototype that runs only in your browser. It doesn't publish polls or collect votes from other people.</div>
   <header class="topbar"><div class="inner">
     <a class="brand" href="index.html"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9Ikhvb2sgSnVyeSI+CiAgPHJlY3Qgd2lkdGg9IjUxMiIgaGVpZ2h0PSI1MTIiIHJ4PSIxMTIiIGZpbGw9IiM2OTU3RjUiLz4KICA8Y2lyY2xlIGN4PSIyNTYiIGN5PSIyNTYiIHI9IjE1MCIgZmlsbD0iI0Q3RkY0RiIgc3Ryb2tlPSIjMTcxNzIzIiBzdHJva2Utd2lkdGg9IjE4Ii8+CiAgPHBhdGggZD0iTTIyMCAxODAgTDM0MCAyNTYgTDIyMCAzMzIgWiIgZmlsbD0iIzE3MTcyMyIgc3Ryb2tlPSIjMTcxNzIzIiBzdHJva2Utd2lkdGg9IjE2IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgPGNpcmNsZSBjeD0iMzkyIiBjeT0iMTIwIiByPSIzNCIgZmlsbD0iI0ZGNzY2QiIgc3Ryb2tlPSIjMTcxNzIzIiBzdHJva2Utd2lkdGg9IjEyIi8+Cjwvc3ZnPg==" alt="" width="32" height="32">Hook Jury</a>
     <nav aria-label="Main">
@@ -234,8 +235,9 @@ footer.site nav { display: flex; gap: 16px; }
         <p class="tagline"><span class="stamp lime">Test the first few seconds before you post.</span></p>
         <h1 id="hero-h">Pick the opening that <mark>makes people stay.</mark></h1>
         <p class="lead">Compare two or three video openings with quick feedback from people you invite, before you post.</p>
+        <p class="hero-note">Hook Jury is in development. The prototype runs only on your device, so nothing you add is uploaded or shared.</p>
         <div class="row">
-          <a class="btn lime" href="#preview-note">Start a free test</a>
+          <a class="btn lime" href="mvp/index.html">Try the local prototype</a>
           <a class="hero-link" href="#how">See how it works</a>
         </div>
       </div>
@@ -254,7 +256,8 @@ footer.site nav { display: flex; gap: 16px; }
     <div class="wrap">
       <!-- How it works -->
       <section class="block" id="how" aria-labelledby="how-h">
-        <h2 id="how-h">How it works</h2>
+        <h2 id="how-h">How it will work</h2>
+        <p class="muted">The local prototype lets you try this flow on your own device. Real voting links come when the app launches.</p>
         <ol class="steps">
           <li class="card"><span class="step-num" aria-hidden="true">1</span><h3>Upload two or three alternate openings</h3>
             <p>Add short versions of the same video's first few seconds, up to <span>30</span> seconds each.</p></li>
@@ -267,21 +270,22 @@ footer.site nav { display: flex; gap: 16px; }
 
       <!-- Privacy -->
       <section class="block privacy-box" id="privacy" aria-labelledby="privacy-h">
-        <h2 id="privacy-h">Private by default</h2>
+        <h2 id="privacy-h">Our privacy plan</h2>
+        <p>Hook Jury isn't live yet. These are the privacy rules the app is being built to follow. We'll describe them as fact only once they're running in the live service.</p>
         <ul>
-          <li><strong>Voting needs no account.</strong> Voters just open your link. Hook Jury doesn't ask them for a name or email.</li>
-          <li><strong>The link is the key.</strong> Tests are unlisted and the link can't be guessed, but anyone who has it can watch the clips and vote, including people it's forwarded to. Share it only with people you trust.</li>
-          <li><strong>Clips don't stick around.</strong> Clips are deleted automatically when voting closes, or <span>7</span> days after upload at the latest. You can close or delete a test sooner.</li>
+          <li><strong>Voting won't need an account.</strong> Voters will just open your link. They won't be asked for a name or email.</li>
+          <li><strong>The link is the key.</strong> Tests are planned to be unlisted, with links that can't be guessed. Anyone who has a link will be able to watch the clips and vote, including people it's forwarded to, so share it only with people you trust.</li>
+          <li><strong>Clips won't stick around.</strong> The plan is to delete clips automatically when voting closes, or 7 days after upload at the latest, and to let you close or delete a test sooner.</li>
           <li><strong>We can't block screenshots.</strong> No website can stop viewers from taking screenshots or recording their screen.</li>
-          <li><strong>Your clips stay yours.</strong> As our privacy notice states, videos, votes and comments are not used for AI training or advertising and are not sold, and the site has no ad trackers.</li>
+          <li><strong>Your clips stay yours.</strong> We don't plan to use videos, votes or comments for AI training or advertising, to sell data, or to add ad trackers.</li>
         </ul>
-        <p><a href="privacy.html">Read the privacy notice</a></p>
+        <p><a href="privacy.html">Read the draft privacy notice</a></p>
       </section>
 
-      <!-- Pricing: prices come from config/pricing.json via the server; hidden if unavailable. -->
+      <!-- Pricing: proposed values from config/pricing.json and config/plans.json. -->
       <section class="block" id="pricing" aria-labelledby="pricing-h">
-        <h2 id="pricing-h">Pricing</h2>
-        <p class="muted">Voting is always free.</p>
+        <h2 id="pricing-h">Proposed pricing</h2>
+        <p class="muted">Nothing is for sale yet. These plans are early proposals and may change before launch. Voting will always be free.</p>
         <div class="plans">
           <div class="card">
             <h3><span class="stamp violet">Free</span></h3>
@@ -291,19 +295,19 @@ footer.site nav { display: flex; gap: 16px; }
               <li>2–<span>3</span> openings per test</li>
               <li>Results kept for 30 days after a test closes</li>
             </ul>
-            <a class="btn block" href="#preview-note">Start a free test</a>
+            <a class="btn block" href="mvp/index.html">Try the local prototype</a>
           </div>
           <div class="card">
             <h3><span class="stamp lime">Creator</span></h3>
             <p class="price-tag">US$7.99 <small>/ month</small></p>
-            <p class="hint">Price in the United States. The app shows a local price in other regions (for example £5.99 in the UK or €6.99 in the eurozone). Prices are early estimates and may change. Taxes may apply.</p>
+            <p class="hint">Proposed price in US dollars. It's an early estimate and may change. Taxes may apply.</p>
             <ul>
               <li>Up to 40 tests a month</li>
               <li>Saved result history, kept until you delete it</li>
               <li>Private notes for each test</li>
               <li>Export results as CSV</li>
             </ul>
-            <a class="btn primary block" href="#preview-note">Get Creator</a>
+            <p class="hint"><strong>Not available yet.</strong></p>
           </div>
         </div>
       </section>
@@ -311,18 +315,19 @@ footer.site nav { display: flex; gap: 16px; }
       <!-- FAQ -->
       <section class="block" id="faq" aria-labelledby="faq-h">
         <h2 id="faq-h">Questions</h2>
+        <p class="muted">These answers describe how Hook Jury is planned to work at launch.</p>
         <div class="faq">
           <details>
             <summary>Do voters need an account?</summary>
-            <p>No. Voters open your private link, watch the openings and vote. They don't sign up or install anything.</p>
+            <p>No. Voters will open your private link, watch the openings and vote, without signing up or installing anything.</p>
           </details>
           <details>
             <summary>What does a viewer see?</summary>
-            <p>The test title and your two or three clips, shown in a random order as “Opening A, B, C”. Your private labels for each clip stay hidden. Viewers pick the opening that makes them most likely to keep watching and can add a short reason. They don't see the results.</p>
+            <p>They'll see the test title and your two or three clips in a random order, labelled “Opening A, B, C”. Your own labels for each clip stay hidden. Viewers pick the opening that makes them most likely to keep watching and can add a short reason. They won't see the results.</p>
           </details>
           <details>
             <summary>How long are uploaded clips kept?</summary>
-            <p>Clips are deleted automatically when voting closes, or <span>7</span> days after upload at the latest, whichever comes first. Clips in unpublished drafts are deleted after <span>24</span> hours. You can delete a test, or your whole account, at any time. Vote totals and comments are kept according to your plan, as described in the <a href="privacy.html">privacy notice</a>.</p>
+            <p>The plan is to delete clips automatically when voting closes, or 7 days after upload at the latest, whichever comes first, and to delete clips in unpublished drafts after 24 hours. You'll be able to delete a test, or your whole account, at any time. The local prototype doesn't upload clips at all. They stay in your browser. See the <a href="privacy.html">draft privacy notice</a>.</p>
           </details>
           <details>
             <summary>Is Hook Jury predicting virality?</summary>
@@ -336,7 +341,7 @@ footer.site nav { display: flex; gap: 16px; }
   <footer class="site"><div class="inner">
     <span>Hook Jury · Test the first few seconds before you post.</span>
     <nav aria-label="Legal">
-      <a href="privacy.html">Privacy notice</a>
+      <a href="privacy.html">Draft privacy notice</a>
       <!-- TODO(launch): add a link to /terms once a Terms of Service page exists. -->
     </nav>
   </div></footer>
