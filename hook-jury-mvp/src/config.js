@@ -37,6 +37,10 @@ export function loadConfig(env = process.env, overrides = {}) {
     appUrl: (env.APP_URL || env.RENDER_EXTERNAL_URL || 'http://localhost:3000').replace(/\/$/, ''),
     // Shows a 'test version' banner on every page (for trial deployments).
     testMode: env.TEST_MODE === 'true',
+    // Public production origin used for canonical/og URLs and the sitemap.
+    siteUrl: (env.SITE_URL || '').replace(/\/$/, ''),
+    // Search engines may index public pages only when this is "true" and TEST_MODE is off.
+    allowIndexing: env.ALLOW_INDEXING === 'true',
     appSecret,
     trustProxy: env.TRUST_PROXY ? (env.TRUST_PROXY === 'true' ? true : env.TRUST_PROXY) : false,
     databasePath: env.DATABASE_PATH || path.join(ROOT, 'data/hookjury.sqlite'),

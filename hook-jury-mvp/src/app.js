@@ -10,6 +10,8 @@ import { voteRoutes } from './routes/vote.js';
 import { accountRoutes } from './routes/account.js';
 import { billingRoutes, stripeWebhook } from './routes/billing.js';
 import { serveLocal } from './storage/local.js';
+import compression from 'compression';
+import { seoSettings, renderPublicPages, robotsTxt, sitemapXml } from './seo.js';
 
 /**
  * Builds the Express app. Dependencies are injected so tests can use an
@@ -48,6 +50,15 @@ export function createApp({ db, cfg, storage, stripe = null, log = console, rate
     referrerPolicy: { policy: 'no-referrer' },
     strictTransportSecurity: https ? { maxAge: 31536000, includeSubDomains: true } : false,
   }));
+  // Gzip text responses (HTML, CSS, JS, JSON). Video isn't compressible and is skipped.
+  app.use(compression());
+
+  // Keep non-production deployments out of search results entirely.
+  const { indexable } = seoSettings(cfg);
+  if (!indexable) {
+    app.use((_req, res, next) => { res.set('X-Robots-Tag', 'noindex, nofollow'); next(); });
+  }
+
   app.use((req, res, next) => {
     res.set('Permissions-Policy', 'camera=(), microphone=(), geolocation=(), interest-cohort=()');
     next();
@@ -133,11 +144,24 @@ export function createApp({ db, cfg, storage, stripe = null, log = console, rate
     res.set({ 'Cache-Control': 'no-cache', ...extra });
     res.sendFile(path.join(pub, file));
   };
-  app.get('/', page('index.html'));
+  const rendered = renderPublicPages(cfg, pub);
+  const seoPage = (p) => (_req, res) => {
+    res.set({ 'Cache-Control': 'no-cache', 'Content-Type': 'text/html; charset=utf-8' });
+    res.send(rendered[p]);
+  };
+  app.get('/robots.txt', (_req, res) => res.type('text/plain').set('Cache-Control', 'public, max-age=3600').send(robotsTxt(cfg)));
+  app.get('/sitemap.xml', (_req, res) => res.type('application/xml').set('Cache-Control', 'public, max-age=3600').send(sitemapXml(cfg)));
+  app.get('/', seoPage('/'));
+  app.get('/privacy', seoPage('/privacy'));
   app.get('/app', page('app.html', { 'X-Robots-Tag': 'noindex' }));
-  app.get('/privacy', page('privacy.html'));
   app.get('/offline', page('offline.html'));
   app.get('/v/:token', page('vote.html', { 'X-Robots-Tag': 'noindex, nofollow' }));
+  // Pages are served on clean URLs only; never expose the raw .html templates.
+  app.get(/\.html$/, (req, res, next) => {
+    if (req.path === '/index.html') return res.redirect(301, '/');
+    if (req.path === '/privacy.html') return res.redirect(301, '/privacy');
+    next(new HttpError(404, 'Not found.'));
+  });
   app.use(express.static(pub, {
     index: false,
     extensions: false,

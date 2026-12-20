@@ -128,6 +128,21 @@ The repository root has a `render.yaml` Blueprint that deploys this folder as on
 
 To deploy, open the Render Dashboard, then **New → Blueprint**. Pick this repository, fill in the optional Stripe values or leave them blank, and click **Apply**. The `Dockerfile` installs ffmpeg and runs the app as an unprivileged user.
 
+## SEO
+
+- **Public pages:** `/` and `/privacy` are server-rendered with a title, meta description, canonical link, Open Graph and Twitter tags (with absolute image URLs), and on `/` a JSON-LD graph (Organization, WebSite, WebApplication, FAQPage). See `src/seo.js`.
+- **Generated files:** `robots.txt` and `sitemap.xml` are generated from settings.
+- **Private pages:** `/app`, `/v/*`, `/api/*` and `/media/*` always send `noindex` and are disallowed in robots.txt.
+- **Indexing is off by default.** Every response carries `X-Robots-Tag: noindex` and robots.txt is `Disallow: /`, unless `ALLOW_INDEXING=true` **and** `TEST_MODE` is off. This keeps test deployments out of search.
+- **Performance:** text responses are gzip-compressed, static assets are cached for an hour, and the HTML is small and loads no third-party resources.
+
+**Turning SEO on when the production domain is ready:**
+1. Add the domain to the host (Render → Settings → Custom Domains) and wait for HTTPS.
+2. Set `SITE_URL=https://your-domain` and `APP_URL=https://your-domain`.
+3. Set `TEST_MODE=false` and `ALLOW_INDEXING=true`, then redeploy.
+4. Check `https://your-domain/robots.txt` and `/sitemap.xml`. Then submit the sitemap in Google Search Console and Bing Webmaster Tools.
+5. Share the home page once in a link-preview checker to confirm the image and title.
+
 ## Deployment notes
 
 - Any host that runs a long-lived Node process with a persistent disk works, such as Fly.io, Railway, Render, or a VPS. Docker images need `ffmpeg` installed (`apt-get install -y ffmpeg`).

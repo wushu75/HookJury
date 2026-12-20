@@ -15,6 +15,11 @@ services:
     envVars:
       - key: TEST_MODE
         value: "true"
+      # Search indexing stays off until the real domain is live (see README > SEO).
+      - key: ALLOW_INDEXING
+        value: "false"
+      - key: SITE_URL
+        sync: false
       - key: TRUST_PROXY
         value: "1"
       - key: APP_SECRET
