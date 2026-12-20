@@ -1,0 +1,19 @@
+{
+  "_comment": "Plan limits. Edit freely; restart the server to apply. Durations are in days. null means 'no automatic limit'.",
+  "free": {
+    "name": "Free",
+    "testsPerMonth": 3,
+    "maxPollDurationDays": 7,
+    "resultRetentionDaysAfterClose": 30,
+    "csvExport": false,
+    "privateNotes": false
+  },
+  "creator": {
+    "name": "Creator",
+    "testsPerMonth": 40,
+    "maxPollDurationDays": 7,
+    "resultRetentionDaysAfterClose": null,
+    "csvExport": true,
+    "privateNotes": true
+  }
+}

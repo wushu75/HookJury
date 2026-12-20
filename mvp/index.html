@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#171723">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; media-src blob:; img-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Hook Jury — prototype</title>
+<style>
+  :root {
+    --ink: #171723;
+    --violet: #6957F5;
+    --violet-dark: #4F3FD6;
+    --lime: #D7FF4F;
+    --white: #F7F7F2;
+    --coral: #FF766B;
+    --ink-70: #4A4A57;
+    --line: #DEDED6;
+    --card: #FFFFFF;
+    --radius: 18px;
+    --radius-sm: 12px;
+    --shadow: 0 1px 0 rgba(23,23,35,.06), 0 8px 24px rgba(23,23,35,.08);
+    --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    font-family: var(--font);
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--ink);
+    background: var(--white);
+    min-height: 100vh;
+  }
+  [hidden] { display: none !important; }
+  h1, h2, h3 { line-height: 1.15; margin: 0 0 .5rem; letter-spacing: -.01em; }
+  h1 { font-size: clamp(2rem, 8vw, 3rem); font-weight: 800; }
+  h2 { font-size: clamp(1.5rem, 5.5vw, 2rem); font-weight: 800; }
+  h3 { font-size: 1.05rem; font-weight: 700; }
+  p { margin: 0 0 1rem; }
+  a { color: var(--violet-dark); }
+
+  .sr-only {
+    position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+  }
+  .skip-link {
+    position: absolute; left: 12px; top: -60px; z-index: 100;
+    background: var(--lime); color: var(--ink); padding: .6rem 1rem; border-radius: 10px;
+    font-weight: 700; text-decoration: none;
+  }
+  .skip-link:focus { top: 12px; }
+
+  :focus { outline: none; }
+  :focus-visible {
+    outline: 3px solid var(--violet);
+    outline-offset: 3px;
+    box-shadow: 0 0 0 6px rgba(215,255,79,.85);
+    border-radius: 10px;
+  }
+
+  /* Prototype banner */
+  .proto-banner {
+    background: var(--ink);
+    color: var(--white);
+    font-size: .875rem;
+    padding: .6rem 1rem;
+    display: flex; gap: .6rem; align-items: flex-start; justify-content: center;
+    text-align: left;
+  }
+  .proto-banner .tag {
+    flex: none;
+    background: var(--lime); color: var(--ink);
+    font-weight: 800; font-size: .7rem; letter-spacing: .08em; text-transform: uppercase;
+    padding: .15rem .5rem; border-radius: 999px; margin-top: .1rem;
+  }
+
+  /* Header */
+  .site-header {
+    display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+    padding: .9rem 1rem; max-width: 760px; margin: 0 auto;
+  }
+  .logo {
+    display: inline-flex; align-items: center; gap: .55rem;
+    font-weight: 800; font-size: 1.2rem; color: var(--ink); text-decoration: none;
+    background: none; border: 0; padding: .2rem; cursor: pointer; font-family: inherit;
+  }
+  .logo-mark {
+    width: 34px; height: 34px; border-radius: 10px;
+    background: var(--ink); color: var(--lime);
+    display: grid; place-items: center; font-size: .95rem; position: relative;
+  }
+  .logo-mark::after {
+    content: ""; position: absolute; right: -4px; bottom: -4px;
+    width: 12px; height: 12px; border-radius: 50%;
+    background: var(--violet); border: 2px solid var(--white);
+  }
+  .logo .jury { color: var(--violet-dark); }
+
+  main { max-width: 760px; margin: 0 auto; padding: 0 1rem 3rem; }
+  .screen { animation: rise .28s ease-out; }
+  @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+    min-height: 48px; padding: .75rem 1.25rem;
+    font: inherit; font-weight: 700; font-size: 1rem;
+    border-radius: 14px; border: 2px solid transparent; cursor: pointer;
+    text-decoration: none; transition: transform .12s ease, background-color .12s ease, box-shadow .12s ease;
+  }
+  .btn:active { transform: translateY(1px); }
+  .btn-primary { background: var(--violet); color: #fff; box-shadow: 0 4px 0 var(--ink); }
+  .btn-primary:hover { background: var(--violet-dark); }
+  .btn-lime { background: var(--lime); color: var(--ink); border-color: var(--ink); box-shadow: 0 4px 0 var(--ink); }
+  .btn-lime:hover { background: #C9F53A; }
+  .btn-ghost { background: transparent; color: var(--ink); border-color: var(--ink); }
+  .btn-ghost:hover { background: rgba(23,23,35,.06); }
+  .btn-small { min-height: 40px; padding: .45rem .85rem; font-size: .9rem; border-radius: 11px; }
+  .btn-link {
+    background: none; border: 0; padding: .4rem .2rem; font: inherit; font-weight: 600;
+    color: var(--violet-dark); text-decoration: underline; cursor: pointer;
+  }
+  .btn[aria-disabled="true"] { opacity: .55; cursor: not-allowed; }
+  .btn-row { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.25rem; }
+  .btn-row.stack > .btn { flex: 1 1 220px; }
+
+  /* Landing */
+  .hero { padding: 1.5rem 0 1rem; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: .4rem;
+    font-family: var(--mono); font-size: .78rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+    background: var(--ink); color: var(--lime); padding: .3rem .7rem; border-radius: 999px; margin-bottom: 1rem;
+  }
+  .hero h1 .hl {
+    background: linear-gradient(transparent 58%, var(--lime) 58%, var(--lime) 92%, transparent 92%);
+    padding: 0 .1em;
+  }
+  .lede { font-size: 1.1rem; color: var(--ink-70); max-width: 36rem; }
+  .verdict-strip {
+    margin: 1.75rem 0 0; padding: 1rem; border-radius: var(--radius);
+    background: var(--ink); color: var(--white);
+    display: grid; gap: .6rem;
+  }
+  .verdict-strip .row { display: grid; grid-template-columns: 4.5rem 1fr 3rem; align-items: center; gap: .6rem; font-size: .9rem; }
+  .verdict-strip .bar { height: 12px; border-radius: 999px; background: rgba(247,247,242,.14); overflow: hidden; }
+  .verdict-strip .bar span { display: block; height: 100%; border-radius: inherit; background: var(--violet); }
+  .verdict-strip .row.win .bar span { background: var(--lime); }
+  .verdict-strip .row .pct { text-align: right; font-family: var(--mono); }
+  .verdict-strip .caption { font-size: .78rem; color: #BDBDC8; margin-top: .2rem; }
+
+  .steps { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; gap: .75rem; }
+  .steps li {
+    display: grid; grid-template-columns: 2.25rem 1fr; gap: .75rem; align-items: start;
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: .9rem;
+  }
+  .steps .num {
+    width: 2.25rem; height: 2.25rem; border-radius: 50%; display: grid; place-items: center;
+    background: var(--lime); color: var(--ink); font-weight: 800; border: 2px solid var(--ink);
+  }
+  .steps strong { display: block; }
+  .steps span.d { color: var(--ink-70); font-size: .95rem; }
+
+  /* Cards & forms */
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 1.1rem; box-shadow: var(--shadow); margin-top: 1rem;
+  }
+  .screen-head { padding-top: 1rem; }
+  .screen-head p { color: var(--ink-70); }
+  .back { margin-bottom: .5rem; }
+  label.field-label, .legend { display: block; font-weight: 700; margin-bottom: .35rem; }
+  .hint { font-size: .9rem; color: var(--ink-70); margin: .25rem 0 0; }
+  input[type="text"], textarea {
+    width: 100%; font: inherit; color: var(--ink); background: #fff;
+    border: 2px solid #C9C9C0; border-radius: 12px; padding: .7rem .85rem; min-height: 48px;
+  }
+  textarea { min-height: 88px; resize: vertical; }
+  input[type="text"]:focus-visible, textarea:focus-visible { border-color: var(--violet); border-radius: 12px; }
+  .counter { font-family: var(--mono); font-size: .8rem; color: var(--ink-70); text-align: right; margin-top: .25rem; }
+
+  .dropzone {
+    display: grid; place-items: center; text-align: center; gap: .35rem;
+    border: 2px dashed var(--violet); border-radius: var(--radius); padding: 1.4rem 1rem;
+    background: rgba(105,87,245,.05); cursor: pointer;
+  }
+  .dropzone.dragover { background: rgba(215,255,79,.35); border-style: solid; }
+  .dropzone .big { font-size: 2rem; line-height: 1; }
+  .file-input-wrap { position: relative; }
+  .file-input-wrap input[type="file"] { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+  .file-input-wrap input[type="file"]:focus-visible + .dropzone {
+    outline: 3px solid var(--violet); outline-offset: 3px; box-shadow: 0 0 0 6px rgba(215,255,79,.85);
+  }
+
+  .clip-list { list-style: none; padding: 0; margin: 1rem 0 0; display: grid; gap: .9rem; }
+  .clip {
+    display: grid; grid-template-columns: 96px 1fr; gap: .9rem; align-items: start;
+    border: 2px solid var(--ink); border-radius: var(--radius-sm); padding: .75rem; background: #fff;
+  }
+  .clip video, .clip .thumb {
+    width: 96px; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 10px; background: var(--ink); display: block;
+  }
+  .clip .letter {
+    display: inline-grid; place-items: center; width: 1.8rem; height: 1.8rem; border-radius: 8px;
+    background: var(--ink); color: var(--lime); font-weight: 800; margin-right: .4rem; font-size: .95rem;
+  }
+  .clip .name { font-weight: 700; word-break: break-word; }
+  .clip .meta { font-family: var(--mono); font-size: .82rem; color: var(--ink-70); margin: .3rem 0 .6rem; }
+  .clip .warn { font-size: .85rem; border-left: 4px solid var(--coral); padding-left: .5rem; margin: 0 0 .6rem; }
+  .clip .actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .replace-wrap { position: relative; display: inline-flex; }
+  .replace-wrap input[type="file"] { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+
+  .slot-status {
+    display: flex; gap: .4rem; align-items: center; margin-top: 1rem; font-weight: 700; font-size: .95rem;
+  }
+  .pip { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--ink); background: transparent; }
+  .pip.on { background: var(--lime); }
+
+  .alert {
+    border-radius: var(--radius-sm); padding: .8rem 1rem; margin-top: 1rem;
+    background: #FFF0EE; border: 2px solid var(--coral); color: var(--ink);
+  }
+  .alert strong::before { content: "! "; }
+  .note {
+    border-radius: var(--radius-sm); padding: .8rem 1rem; margin-top: 1rem;
+    background: rgba(105,87,245,.08); border-left: 4px solid var(--violet); font-size: .93rem;
+  }
+  .note.lime { background: rgba(215,255,79,.4); border-left-color: var(--ink); }
+
+  /* Voter */
+  .voter-frame {
+    background: var(--ink); color: var(--white); border-radius: 24px; padding: 1.1rem; margin-top: 1rem;
+  }
+  .voter-frame .poll-q { font-size: 1.25rem; font-weight: 800; margin: 0 0 .2rem; }
+  .voter-frame .sub { color: #C8C8D2; font-size: .92rem; margin-bottom: 1rem; }
+  .preview-badge {
+    display: inline-block; font-family: var(--mono); font-size: .72rem; font-weight: 700; letter-spacing: .06em;
+    text-transform: uppercase; background: var(--coral); color: var(--ink); border-radius: 999px; padding: .15rem .55rem; margin-bottom: .6rem;
+  }
+  fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+  .options { display: grid; gap: .9rem; grid-template-columns: 1fr; }
+  @media (min-width: 560px) {
+    .options.n2 { grid-template-columns: 1fr 1fr; }
+    .options.n3 { grid-template-columns: 1fr 1fr 1fr; }
+  }
+  .option {
+    background: #24243A; border: 3px solid #34344C; border-radius: 18px; padding: .6rem;
+    display: flex; flex-direction: column; gap: .6rem; transition: border-color .15s ease, transform .15s ease;
+  }
+  .option.selected { border-color: var(--lime); box-shadow: 0 0 0 3px rgba(215,255,79,.25); }
+  .option video, .option .mock {
+    width: 100%; aspect-ratio: 9 / 16; max-height: 62vh; object-fit: cover; border-radius: 12px; background: #000; display: block;
+  }
+  .option .mock {
+    position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 1rem; color: #fff;
+  }
+  .mock.m0 { background: linear-gradient(160deg, #6957F5 0%, #171723 85%); }
+  .mock.m1 { background: linear-gradient(160deg, #FF766B 0%, #171723 85%); }
+  .mock.m2 { background: linear-gradient(160deg, #2E8F6B 0%, #171723 85%); }
+  .mock .mock-tag {
+    position: absolute; top: .6rem; left: .6rem; font-family: var(--mono); font-size: .68rem; letter-spacing: .05em;
+    text-transform: uppercase; background: rgba(0,0,0,.55); padding: .15rem .45rem; border-radius: 6px;
+  }
+  .mock .mock-time {
+    position: absolute; top: .6rem; right: .6rem; font-family: var(--mono); font-size: .72rem;
+    background: rgba(0,0,0,.55); padding: .15rem .45rem; border-radius: 6px;
+  }
+  .mock .mock-line {
+    font-size: 1.15rem; font-weight: 800; line-height: 1.2; background: rgba(0,0,0,.35);
+    padding: .5rem .6rem; border-radius: 10px; animation: caption 2.4s ease-in-out infinite alternate;
+  }
+  .mock .mock-shot { font-size: .8rem; color: #E8E8EE; margin-top: .45rem; }
+  @keyframes caption { from { transform: translateY(0); } to { transform: translateY(-6px); } }
+
+  .choice {
+    display: flex; align-items: center; gap: .6rem; cursor: pointer;
+    background: var(--white); color: var(--ink); border-radius: 12px; padding: .65rem .75rem; font-weight: 700; min-height: 48px;
+  }
+  .choice input { width: 22px; height: 22px; accent-color: var(--violet); margin: 0; flex: none; }
+  .choice:has(input:focus-visible) { outline: 3px solid var(--lime); outline-offset: 3px; }
+  .choice .opt-name { display: block; font-weight: 500; font-size: .82rem; color: var(--ink-70); word-break: break-word; }
+  .voter-frame .field-label { color: var(--white); margin-top: 1.1rem; }
+  .voter-frame textarea { border-color: #4A4A66; }
+  .voter-frame .counter { color: #C8C8D2; }
+  .voter-frame .alert { color: var(--ink); }
+  .voter-frame :focus-visible { outline-color: var(--lime); box-shadow: 0 0 0 6px rgba(105,87,245,.9); }
+
+  .thanks { text-align: center; padding: 1.75rem 1rem; }
+  .stamp {
+    display: inline-grid; place-items: center; width: 96px; height: 96px; border-radius: 50%;
+    background: var(--lime); color: var(--ink); font-size: 2.6rem; font-weight: 900; border: 4px solid var(--ink);
+    transform: rotate(-8deg); margin-bottom: 1rem; animation: stamp .35s cubic-bezier(.2,1.6,.4,1);
+  }
+  @keyframes stamp { from { transform: rotate(-8deg) scale(1.6); opacity: 0; } to { transform: rotate(-8deg) scale(1); opacity: 1; } }
+
+  /* Results */
+  .sample-flag {
+    display: inline-flex; gap: .4rem; align-items: center; font-family: var(--mono); font-size: .75rem; font-weight: 700;
+    letter-spacing: .05em; text-transform: uppercase; padding: .25rem .6rem; border-radius: 999px;
+    background: var(--coral); color: var(--ink); margin-bottom: .6rem;
+  }
+  .stat-row { display: flex; gap: .75rem; flex-wrap: wrap; margin-top: .5rem; }
+  .stat {
+    flex: 1 1 140px; background: var(--ink); color: var(--white); border-radius: var(--radius-sm); padding: .8rem 1rem;
+  }
+  .stat .n { font-size: 1.9rem; font-weight: 800; line-height: 1.1; font-family: var(--mono); }
+  .stat .l { font-size: .82rem; color: #C8C8D2; }
+  .stat.verdict { background: var(--lime); color: var(--ink); border: 2px solid var(--ink); }
+  .stat.verdict .n { font-family: var(--font); font-size: 1.25rem; }
+  .stat.verdict .l { color: var(--ink); }
+
+  .result-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 1rem; }
+  .result-item .top { display: flex; justify-content: space-between; gap: .75rem; align-items: baseline; flex-wrap: wrap; }
+  .result-item .who { font-weight: 700; }
+  .result-item .who .fname { display: block; font-weight: 500; font-size: .85rem; color: var(--ink-70); word-break: break-word; }
+  .result-item .num { font-family: var(--mono); font-weight: 700; }
+  .bar-track {
+    margin-top: .4rem; height: 18px; border-radius: 999px; background: #EAEAE2; overflow: hidden; border: 2px solid var(--ink);
+  }
+  .bar-fill { height: 100%; background: var(--violet); border-radius: 999px; width: 0; transition: width .6s ease; }
+  .result-item.leader .bar-fill { background: var(--lime); }
+  .lead-tag {
+    font-family: var(--mono); font-size: .7rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em;
+    background: var(--ink); color: var(--lime); padding: .1rem .45rem; border-radius: 6px; margin-left: .35rem; vertical-align: middle;
+  }
+
+  .comments { list-style: none; padding: 0; margin: 0; display: grid; gap: .6rem; }
+  .comments li {
+    background: var(--white); border: 1px solid var(--line); border-radius: 12px; padding: .65rem .8rem;
+  }
+  .comments .c-for { font-size: .78rem; font-family: var(--mono); color: var(--ink-70); display: block; margin-bottom: .15rem; }
+  .empty { color: var(--ink-70); font-style: italic; }
+
+  /* Footer */
+  .site-footer {
+    max-width: 760px; margin: 0 auto; padding: 1.5rem 1rem 2.5rem; border-top: 1px solid var(--line);
+    font-size: .88rem; color: var(--ink-70);
+  }
+  .site-footer .row { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; justify-content: space-between; }
+  .status { min-height: 1.5em; margin-top: .5rem; font-weight: 600; color: var(--ink); }
+
+  @media (min-width: 640px) {
+    .clip { grid-template-columns: 120px 1fr; }
+    .clip video, .clip .thumb { width: 120px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: .001ms !important; animation-iteration-count: 1 !important;
+      transition-duration: .001ms !important; scroll-behavior: auto !important;
+    }
+  }
+  @media (forced-colors: active) {
+    .bar-fill, .verdict-strip .bar span { background: CanvasText; }
+    .option.selected { border-color: Highlight; }
+  }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<div class="proto-banner" role="note" aria-label="Prototype notice">
+  <span class="tag">Prototype</span>
+  <span>Prototype — this demo runs only in this browser. Poll links are not live or shareable yet.</span>
+</div>
+
+<header class="site-header">
+  <button type="button" class="logo" data-go="landing" aria-label="Hook Jury, back to home">
+    <span class="logo-mark" aria-hidden="true">▶</span>
+    <span>Hook <span class="jury">Jury</span></span>
+  </button>
+  <button type="button" class="btn btn-ghost btn-small" data-go="create">New test</button>
+</header>
+
+<main id="main" tabindex="-1">
+
+  <!-- 1. LANDING -->
+  <section class="screen" id="screen-landing" aria-labelledby="landing-title">
+    <div class="hero">
+      <span class="eyebrow"><span aria-hidden="true">◆</span> Hook testing for short-form video</span>
+      <h1 id="landing-title" tabindex="-1">Test the first few seconds <span class="hl">before you post.</span></h1>
+      <p class="lede">Hook Jury lets you put two or three alternative openings for the same short video side by side, watch them the way a viewer would, and collect a quick verdict on which hook earns the scroll-stop.</p>
+      <div class="btn-row stack">
+        <button type="button" class="btn btn-primary" data-go="create">Create a test <span aria-hidden="true">→</span></button>
+        <button type="button" class="btn btn-lime" id="btn-try-demo">Try demo poll</button>
+      </div>
+
+      <div class="verdict-strip" aria-label="Example verdict, illustration only">
+        <div class="row"><span>Hook A</span><span class="bar"><span style="width:30%"></span></span><span class="pct">30%</span></div>
+        <div class="row win"><span>Hook B ✓</span><span class="bar"><span style="width:50%"></span></span><span class="pct">50%</span></div>
+        <div class="row"><span>Hook C</span><span class="bar"><span style="width:20%"></span></span><span class="pct">20%</span></div>
+        <div class="caption">Illustration only, not real data.</div>
+      </div>
+    </div>
+
+    <ol class="steps" aria-label="How it works">
+      <li><span class="num" aria-hidden="true">1</span><div><strong>Add 2–3 openings</strong><span class="d">Pick short clips from your device. They stay in this browser tab.</span></div></li>
+      <li><span class="num" aria-hidden="true">2</span><div><strong>Preview as a voter</strong><span class="d">Watch each hook, pick a favourite, and add an optional “why”.</span></div></li>
+      <li><span class="num" aria-hidden="true">3</span><div><strong>Read the verdict</strong><span class="d">See vote counts, percentage bars and comments.</span></div></li>
+    </ol>
+
+    <p class="note">This prototype is for trying the flow yourself. It does not publish polls, send links, or collect votes from other people.</p>
+  </section>
+
+  <!-- 2. CREATE -->
+  <section class="screen" id="screen-create" aria-labelledby="create-title" hidden>
+    <div class="screen-head">
+      <button type="button" class="btn-link back" data-go="landing"><span aria-hidden="true">←</span> Home</button>
+      <h2 id="create-title" tabindex="-1">Create a test</h2>
+      <p>Name your poll and add two or three alternative openings for the same video.</p>
+    </div>
+
+    <form id="create-form" novalidate>
+      <div class="card">
+        <label class="field-label" for="poll-title">Poll title</label>
+        <input type="text" id="poll-title" name="title" maxlength="80" autocomplete="off"
+               placeholder="e.g. Which opening for my cold-brew reel?" aria-describedby="title-hint title-count">
+        <p class="hint" id="title-hint">Optional. Shown to voters as the question.</p>
+        <div class="counter" id="title-count" aria-live="off">0 / 80</div>
+      </div>
+
+      <div class="card">
+        <span class="legend" id="clips-label">Opening clips</span>
+        <p class="hint" id="clips-hint">Choose 2 or 3 short video files (under about 60 seconds works best). Files are previewed locally and are never uploaded.</p>
+
+        <div class="file-input-wrap" id="add-wrap" style="margin-top:.8rem">
+          <input type="file" id="clip-input" accept="video/*" multiple aria-labelledby="clips-label add-label" aria-describedby="clips-hint">
+          <div class="dropzone" id="dropzone" aria-hidden="true">
+            <span class="big">＋</span>
+            <strong id="add-label">Add video clips</strong>
+            <span class="hint">Tap to choose, or drop files here</span>
+          </div>
+        </div>
+
+        <div class="slot-status" id="slot-status" aria-live="polite"></div>
+        <ul class="clip-list" id="clip-list" aria-label="Selected clips"></ul>
+        <div id="create-error" class="alert" role="alert" hidden></div>
+      </div>
+
+      <p class="note">Selected videos live only in this tab’s memory. Refreshing or closing the page may clear them, and you would need to choose them again.</p>
+
+      <div class="btn-row stack">
+        <button type="submit" class="btn btn-primary" id="btn-preview">Preview as voter <span aria-hidden="true">→</span></button>
+      </div>
+    </form>
+  </section>
+
+  <!-- 3. VOTER PREVIEW -->
+  <section class="screen" id="screen-vote" aria-labelledby="vote-title" hidden>
+    <div class="screen-head">
+      <button type="button" class="btn-link back" id="vote-back"><span aria-hidden="true">←</span> <span id="vote-back-label">Edit test</span></button>
+      <h2 id="vote-title" tabindex="-1">Voter preview</h2>
+      <p>This is what a viewer would see. You are voting as a test viewer on this device only.</p>
+    </div>
+
+    <div class="voter-frame">
+      <div id="vote-panel">
+        <span class="preview-badge" id="vote-badge">Test viewer preview</span>
+        <p class="poll-q" id="vote-question"></p>
+        <p class="sub">Watch each opening, then pick the one that would make you keep watching.</p>
+        <form id="vote-form" novalidate>
+          <fieldset>
+            <legend class="sr-only">Which opening do you prefer?</legend>
+            <div class="options" id="vote-options"></div>
+          </fieldset>
+          <label class="field-label" for="vote-comment">Why? <span style="font-weight:400">(optional)</span></label>
+          <textarea id="vote-comment" maxlength="140" placeholder="e.g. The question at the start hooked me" aria-describedby="comment-count"></textarea>
+          <div class="counter" id="comment-count">0 / 140</div>
+          <div id="vote-error" class="alert" role="alert" hidden></div>
+          <div class="btn-row stack">
+            <button type="submit" class="btn btn-lime" id="btn-submit-vote">Submit vote</button>
+          </div>
+        </form>
+      </div>
+
+      <div id="thanks-panel" class="thanks" hidden>
+        <div class="stamp" aria-hidden="true">✓</div>
+        <h3 id="thanks-title" tabindex="-1" style="font-size:1.5rem">Thanks, your vote is in.</h3>
+        <p id="thanks-detail" style="color:#C8C8D2"></p>
+        <div class="btn-row stack" style="justify-content:center">
+          <button type="button" class="btn btn-lime" id="btn-see-results">See results <span aria-hidden="true">→</span></button>
+          <button type="button" class="btn btn-ghost" id="btn-vote-again" style="color:var(--white);border-color:var(--white)">Vote again as another test viewer</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. RESULTS -->
+  <section class="screen" id="screen-results" aria-labelledby="results-title" hidden>
+    <div class="screen-head">
+      <span class="sample-flag" id="results-sample-flag" hidden><span aria-hidden="true">◆</span> Sample / demo data</span>
+      <h2 id="results-title" tabindex="-1">Results</h2>
+      <p id="results-sub"></p>
+    </div>
+
+    <div class="stat-row">
+      <div class="stat"><div class="n" id="stat-total">0</div><div class="l" id="stat-total-label">total demo votes</div></div>
+      <div class="stat verdict"><div class="n" id="stat-verdict">—</div><div class="l">current verdict</div></div>
+    </div>
+
+    <div class="card">
+      <h3>Votes by opening</h3>
+      <ul class="result-list" id="result-list"></ul>
+    </div>
+
+    <div class="card">
+      <h3>Why viewers chose</h3>
+      <ul class="comments" id="comment-list"></ul>
+    </div>
+
+    <p class="note" id="results-note"></p>
+
+    <div class="btn-row stack">
+      <button type="button" class="btn btn-primary" id="btn-create-another">Create another test</button>
+      <button type="button" class="btn btn-ghost" data-go="landing">Back to home</button>
+    </div>
+    <div class="btn-row">
+      <button type="button" class="btn-link" id="btn-results-vote">Add another test vote</button>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="row">
+    <span>Hook Jury prototype. Local demo only: no accounts, no uploads, no tracking.</span>
+    <button type="button" class="btn btn-ghost btn-small" id="btn-clear">Clear local demo data</button>
+  </div>
+  <div class="status" id="global-status" role="status" aria-live="polite"></div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  var STORAGE_KEY = "hookjury-demo-v1";
+  var MAX_CLIPS = 3, MIN_CLIPS = 2, LONG_CLIP_SECONDS = 60;
+  var LETTERS = ["A", "B", "C"];
+
+  // ---------- tiny helpers ----------
+  function $(id) { return document.getElementById(id); }
+  function el(tag, attrs, children) {
+    var node = document.createElement(tag);
+    if (attrs) {
+      Object.keys(attrs).forEach(function (k) {
+        var v = attrs[k];
+        if (v === null || v === undefined || v === false) return;
+        if (k === "text") node.textContent = v;
+        else if (k === "className") node.className = v;
+        else if (k.slice(0, 2) === "on") node.addEventListener(k.slice(2), v);
+        else node.setAttribute(k, v === true ? "" : v);
+      });
+    }
+    (children || []).forEach(function (c) {
+      if (c == null) return;
+      node.appendChild(typeof c === "string" ? document.createTextNode(c) : c);
+    });
+    return node;
+  }
+  function formatDuration(sec) {
+    if (!isFinite(sec) || sec <= 0) return null;
+    var s = Math.round(sec), m = Math.floor(s / 60);
+    return m + ":" + String(s % 60).padStart(2, "0");
+  }
+  function formatSize(bytes) {
+    if (bytes < 1024 * 1024) return Math.max(1, Math.round(bytes / 1024)) + " KB";
+    return (bytes / (1024 * 1024)).toFixed(1) + " MB";
+  }
+  function pct(n, total) { return total ? Math.round((n / total) * 100) : 0; }
+
+  // ---------- local storage (small text only, never videos or object URLs) ----------
+  var memoryStore = null;
+  function storageAvailable() {
+    try { var k = "__hj_test__"; localStorage.setItem(k, "1"); localStorage.removeItem(k); return true; }
+    catch (e) { return false; }
+  }
+  var canStore = storageAvailable();
+  function emptyData() { return { v: 1, demoVotes: [], test: null }; }
+  function loadData() {
+    if (!canStore) return memoryStore || emptyData();
+    try {
+      var raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return emptyData();
+      var d = JSON.parse(raw);
+      if (!d || d.v !== 1 || !Array.isArray(d.demoVotes)) return emptyData();
+      return d;
+    } catch (e) { return emptyData(); }
+  }
+  function saveData(d) {
+    if (!canStore) { memoryStore = d; return; }
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(d)); }
+    catch (e) { memoryStore = d; }
+  }
+  function clearData() {
+    memoryStore = null;
+    if (canStore) { try { localStorage.removeItem(STORAGE_KEY); } catch (e) { /* ignore */ } }
+  }
+
+  // ---------- demo poll ----------
+  var DEMO = {
+    title: "Which opening should I post for my 60-second pasta reel?",
+    options: [
+      { label: "Opening A", name: "Question hook", line: "“Why does restaurant pasta taste better than yours?”", shot: "Close-up of a fork twirl, text on screen", time: "0:03" },
+      { label: "Opening B", name: "Result first", line: "Finished plate, glossy sauce, one-second slow-mo pour", shot: "No talking for the first 2 seconds", time: "0:02" },
+      { label: "Opening C", name: "Mistake callout", line: "“Stop rinsing your pasta. Here’s why.”", shot: "Talking head, fast zoom-in", time: "0:03" }
+    ],
+    // Fixed sample data so the results screen looks populated. Not real votes.
+    sampleVotes: [
+      { c: 0, n: 14 }, { c: 1, n: 21 }, { c: 2, n: 17 }
+    ],
+    sampleComments: [
+      { c: 1, m: "Seeing the finished dish made me want to stay for the recipe." },
+      { c: 2, m: "Being told I'm doing it wrong is annoying but it worked on me." },
+      { c: 0, m: "The question is relatable, but it felt slow to get going." },
+      { c: 1, m: "The slow-mo pour is satisfying with sound off." }
+    ]
+  };
+
+  // ---------- in-memory state ----------
+  var state = {
+    clips: [],            // { id, file, url, name, size, duration }
+    mode: null,           // "demo" | "test"
+    selected: null,       // option index in voter preview
+    lastScreen: "landing"
+  };
+  var clipSeq = 0;
+
+  // ---------- screens ----------
+  var SCREENS = ["landing", "create", "vote", "results"];
+  function show(name, opts) {
+    opts = opts || {};
+    SCREENS.forEach(function (s) { $("screen-" + s).hidden = (s !== name); });
+    if (name !== "vote") pauseAllVideos();
+    state.lastScreen = name;
+    window.scrollTo(0, 0);
+    var heading = { landing: "landing-title", create: "create-title", vote: "vote-title", results: "results-title" }[name];
+    if (opts.focus !== false) {
+      var h = $(heading);
+      if (h) h.focus({ preventScroll: true });
+    }
+  }
+  function pauseAllVideos() {
+    Array.prototype.forEach.call(document.querySelectorAll("video"), function (v) { try { v.pause(); } catch (e) {} });
+  }
+
+  // ---------- create screen ----------
+  var clipInput = $("clip-input");
+  var clipList = $("clip-list");
+  var createError = $("create-error");
+  var titleInput = $("poll-title");
+
+  titleInput.addEventListener("input", function () {
+    $("title-count").textContent = titleInput.value.length + " / 80";
+  });
+
+  function isVideoFile(f) {
+    if (f.type && f.type.indexOf("video/") === 0) return true;
+    return /\.(mp4|m4v|mov|webm|ogv|ogg|3gp|mkv)$/i.test(f.name || "");
+  }
+
+  function makeClip(file) {
+    var clip = { id: ++clipSeq, file: file, url: URL.createObjectURL(file), name: file.name || "Untitled clip", size: file.size, duration: null, unplayable: false };
+    // Read duration from metadata, locally.
+    var probe = document.createElement("video");
+    probe.preload = "metadata";
+    probe.muted = true;
+    probe.onloadedmetadata = function () {
+      clip.duration = probe.duration;
+      probe.removeAttribute("src"); probe.load();
+      renderClips();
+    };
+    probe.onerror = function () {
+      clip.unplayable = true;
+      renderClips();
+    };
+    probe.src = clip.url;
+    return clip;
+  }
+  function releaseClip(clip) {
+    if (clip && clip.url) { URL.revokeObjectURL(clip.url); clip.url = null; }
+  }
+
+  function addFiles(fileList) {
+    var files = Array.prototype.slice.call(fileList || []);
+    var rejected = [], skipped = 0;
+    files.forEach(function (f) {
+      if (!isVideoFile(f)) { rejected.push(f.name); return; }
+      if (state.clips.length >= MAX_CLIPS) { skipped++; return; }
+      state.clips.push(makeClip(f));
+    });
+    var msgs = [];
+    if (rejected.length) msgs.push("Skipped " + rejected.length + " file" + (rejected.length > 1 ? "s" : "") + " that " + (rejected.length > 1 ? "aren’t videos" : "isn’t a video") + ".");
+    if (skipped) msgs.push("You can add up to 3 clips. " + skipped + " extra file" + (skipped > 1 ? "s were" : " was") + " not added.");
+    if (msgs.length) showCreateError(msgs.join(" ")); else hideCreateError();
+    renderClips();
+  }
+
+  function replaceClip(index, file) {
+    if (!file) return;
+    if (!isVideoFile(file)) { showCreateError("“" + file.name + "” isn’t a video file. The original clip was kept."); return; }
+    releaseClip(state.clips[index]);
+    state.clips[index] = makeClip(file);
+    hideCreateError();
+    renderClips();
+    setStatus("Replaced Opening " + LETTERS[index] + ".");
+    focusClipAction(index, "replace");
+  }
+
+  function removeClip(index) {
+    var removed = state.clips.splice(index, 1)[0];
+    releaseClip(removed);
+    hideCreateError();
+    renderClips();
+    setStatus("Removed " + removed.name + ".");
+    // Move focus somewhere sensible.
+    if (state.clips.length) focusClipAction(Math.min(index, state.clips.length - 1), "remove");
+    else clipInput.focus();
+  }
+
+  function focusClipAction(index, kind) {
+    var item = clipList.children[index];
+    if (!item) return;
+    var btn = item.querySelector('[data-action="' + kind + '"]');
+    if (btn) btn.focus();
+  }
+
+  function renderClips() {
+    clipList.textContent = "";
+    state.clips.forEach(function (clip, i) {
+      var dur = formatDuration(clip.duration);
+      var meta = [dur ? dur : (clip.unplayable ? "duration unavailable" : "reading duration…"), formatSize(clip.size)].join(" · ");
+
+      var replaceInput = el("input", { type: "file", accept: "video/*", tabindex: "-1", "aria-hidden": "true" });
+      replaceInput.addEventListener("change", function () {
+        replaceClip(i, replaceInput.files && replaceInput.files[0]);
+        replaceInput.value = "";
+      });
+
+      var preview = clip.unplayable
+        ? el("div", { className: "thumb", role: "img", "aria-label": "Preview not available" })
+        : el("video", { src: clip.url, controls: true, playsinline: true, preload: "metadata", muted: true, "aria-label": "Preview of Opening " + LETTERS[i] + ": " + clip.name });
+
+      var warn = null;
+      if (clip.unplayable) warn = el("p", { className: "warn", text: "This browser can’t preview this format. It may still be fine on your phone, but try an MP4 or WebM for this demo." });
+      else if (clip.duration && clip.duration > LONG_CLIP_SECONDS) warn = el("p", { className: "warn", text: "This clip is over a minute. Hooks work best as just the first few seconds." });
+
+      clipList.appendChild(el("li", { className: "clip" }, [
+        preview,
+        el("div", null, [
+          el("div", { className: "name" }, [el("span", { className: "letter", "aria-hidden": "true", text: LETTERS[i] }), el("span", { className: "sr-only", text: "Opening " + LETTERS[i] + ": " }), clip.name]),
+          el("div", { className: "meta", text: meta }),
+          warn,
+          el("div", { className: "actions" }, [
+            el("span", { className: "replace-wrap" }, [
+              el("button", { type: "button", className: "btn btn-ghost btn-small", "data-action": "replace", "aria-label": "Replace Opening " + LETTERS[i] + ", " + clip.name, onclick: function () { replaceInput.click(); } }, ["↺ Replace"]),
+              replaceInput
+            ]),
+            el("button", { type: "button", className: "btn btn-ghost btn-small", "data-action": "remove", "aria-label": "Remove Opening " + LETTERS[i] + ", " + clip.name, onclick: function () { removeClip(i); } }, ["✕ Remove"])
+          ])
+        ])
+      ]));
+    });
+
+    // Slot pips + add control visibility.
+    var status = $("slot-status");
+    status.textContent = "";
+    for (var k = 0; k < MAX_CLIPS; k++) status.appendChild(el("span", { className: "pip" + (k < state.clips.length ? " on" : ""), "aria-hidden": "true" }));
+    var n = state.clips.length;
+    var msg = n === 0 ? "No clips yet. Add 2 or 3." :
+              n === 1 ? "1 clip added. Add at least 1 more." :
+              n + " clips added." + (n < MAX_CLIPS ? " You can add 1 more." : " That’s the maximum.");
+    status.appendChild(el("span", { text: msg }));
+    $("add-wrap").hidden = n >= MAX_CLIPS;
+  }
+
+  function showCreateError(msg) { createError.textContent = msg; createError.hidden = false; }
+  function hideCreateError() { createError.hidden = true; createError.textContent = ""; }
+
+  clipInput.addEventListener("change", function () {
+    addFiles(clipInput.files);
+    clipInput.value = "";
+  });
+
+  // Drag and drop onto the dropzone.
+  var addWrap = $("add-wrap"), dropzone = $("dropzone");
+  ["dragenter", "dragover"].forEach(function (ev) {
+    addWrap.addEventListener(ev, function (e) { e.preventDefault(); dropzone.classList.add("dragover"); });
+  });
+  ["dragleave", "drop"].forEach(function (ev) {
+    addWrap.addEventListener(ev, function (e) { e.preventDefault(); dropzone.classList.remove("dragover"); });
+  });
+  addWrap.addEventListener("drop", function (e) {
+    if (e.dataTransfer && e.dataTransfer.files) addFiles(e.dataTransfer.files);
+  });
+  // Stop accidental drops elsewhere from navigating away from the page (which would lose clips).
+  window.addEventListener("dragover", function (e) { e.preventDefault(); });
+  window.addEventListener("drop", function (e) { e.preventDefault(); });
+
+  $("create-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var n = state.clips.length;
+    if (n < MIN_CLIPS || n > MAX_CLIPS) {
+      showCreateError(n === 0 ? "Add 2 or 3 video clips to compare." : "Add at least one more clip. A test needs 2 or 3 openings.");
+      clipInput.focus();
+      return;
+    }
+    hideCreateError();
+    var title = titleInput.value.trim() || "Which opening should I post?";
+    // Starting a new test from the create screen resets its local votes if the set of clips changed.
+    var data = loadData();
+    var labels = state.clips.map(function (c, i) { return { label: "Opening " + LETTERS[i], name: c.name }; });
+    var sameSet = data.test && data.test.labels && data.test.labels.length === labels.length &&
+      data.test.labels.every(function (l, i) { return l.name === labels[i].name; });
+    data.test = { title: title, labels: labels, votes: sameSet ? data.test.votes : [] };
+    saveData(data);
+    openVoter("test");
+  });
+
+  // ---------- voter preview ----------
+  function currentPoll() {
+    if (state.mode === "demo") {
+      return { title: DEMO.title, options: DEMO.options.map(function (o, i) { return { label: o.label, name: o.name, mock: o, idx: i }; }) };
+    }
+    var data = loadData();
+    var t = data.test;
+    return {
+      title: t ? t.title : "Which opening should I post?",
+      options: state.clips.map(function (c, i) { return { label: "Opening " + LETTERS[i], name: c.name, clip: c, idx: i }; })
+    };
+  }
+
+  function openVoter(mode) {
+    state.mode = mode;
+    state.selected = null;
+    var poll = currentPoll();
+    $("vote-question").textContent = poll.title;
+    $("vote-badge").textContent = mode === "demo" ? "Demo poll · mock clips" : "Test viewer preview";
+    $("vote-back-label").textContent = mode === "demo" ? "Home" : "Edit test";
+    $("vote-comment").value = "";
+    $("comment-count").textContent = "0 / 140";
+    $("vote-error").hidden = true;
+    $("vote-panel").hidden = false;
+    $("thanks-panel").hidden = true;
+
+    var wrap = $("vote-options");
+    wrap.textContent = "";
+    wrap.className = "options n" + poll.options.length;
+    poll.options.forEach(function (o, i) {
+      var media;
+      if (o.mock) {
+        media = el("div", { className: "mock m" + i, role: "img", "aria-label": "Mock clip for " + o.label + ": " + o.mock.line + ". " + o.mock.shot + "." }, [
+          el("span", { className: "mock-tag", "aria-hidden": "true", text: "Mock clip" }),
+          el("span", { className: "mock-time", "aria-hidden": "true", text: o.mock.time }),
+          el("span", { className: "mock-line", "aria-hidden": "true", text: o.mock.line }),
+          el("span", { className: "mock-shot", "aria-hidden": "true", text: o.mock.shot })
+        ]);
+      } else if (o.clip && o.clip.url && !o.clip.unplayable) {
+        media = el("video", { src: o.clip.url, controls: true, playsinline: true, preload: "metadata", "aria-label": o.label + " video: " + o.name });
+      } else {
+        media = el("div", { className: "mock m" + i, role: "img", "aria-label": o.label + " preview not available in this browser" }, [
+          el("span", { className: "mock-line", text: "Preview not available in this browser" })
+        ]);
+      }
+      var radioId = "opt-" + i;
+      var radio = el("input", { type: "radio", name: "opening", id: radioId, value: String(i) });
+      radio.addEventListener("change", function () { selectOption(i); });
+      var card = el("div", { className: "option", "data-index": String(i) }, [
+        media,
+        el("label", { className: "choice", for: radioId }, [
+          radio,
+          el("span", null, ["Choose " + o.label, el("span", { className: "opt-name", text: o.name })])
+        ])
+      ]);
+      wrap.appendChild(card);
+    });
+    show("vote");
+  }
+
+  function selectOption(i) {
+    state.selected = i;
+    Array.prototype.forEach.call(document.querySelectorAll("#vote-options .option"), function (c) {
+      c.classList.toggle("selected", Number(c.getAttribute("data-index")) === i);
+    });
+    $("vote-error").hidden = true;
+  }
+
+  $("vote-comment").addEventListener("input", function () {
+    $("comment-count").textContent = this.value.length + " / 140";
+  });
+
+  $("vote-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (state.selected === null) {
+      var err = $("vote-error");
+      err.textContent = "Pick one opening before submitting your vote.";
+      err.hidden = false;
+      var first = document.querySelector('#vote-options input[type="radio"]');
+      if (first) first.focus();
+      return;
+    }
+    var comment = $("vote-comment").value.trim().slice(0, 140);
+    var vote = { c: state.selected, m: comment || "", t: Date.now() };
+    var data = loadData();
+    if (state.mode === "demo") data.demoVotes.push(vote);
+    else if (data.test) data.test.votes.push(vote);
+    else data.test = { title: currentPoll().title, labels: state.clips.map(function (c, i) { return { label: "Opening " + LETTERS[i], name: c.name }; }), votes: [vote] };
+    saveData(data);
+
+    pauseAllVideos();
+    var poll = currentPoll();
+    $("vote-panel").hidden = true;
+    $("thanks-panel").hidden = false;
+    $("thanks-detail").textContent = "You picked " + poll.options[state.selected].label + (comment ? " and left a comment." : ".") + " This vote is saved only in this browser.";
+    $("thanks-title").focus();
+  });
+
+  $("btn-see-results").addEventListener("click", function () { renderResults(state.mode); show("results"); });
+  $("btn-vote-again").addEventListener("click", function () { openVoter(state.mode); });
+  $("vote-back").addEventListener("click", function () { show(state.mode === "demo" ? "landing" : "create"); });
+
+  // ---------- results ----------
+  function renderResults(mode) {
+    var data = loadData();
+    var options, votes, title, isDemo = mode === "demo";
+    var counts, comments = [];
+
+    if (isDemo) {
+      title = DEMO.title;
+      options = DEMO.options.map(function (o) { return { label: o.label, name: o.name }; });
+      counts = options.map(function () { return 0; });
+      DEMO.sampleVotes.forEach(function (s) { counts[s.c] += s.n; });
+      DEMO.sampleComments.forEach(function (c) { comments.push({ c: c.c, m: c.m, sample: true }); });
+      votes = data.demoVotes;
+    } else {
+      var t = data.test || { title: "Untitled test", labels: [], votes: [] };
+      title = t.title;
+      options = t.labels.map(function (l) { return { label: l.label, name: l.name }; });
+      counts = options.map(function () { return 0; });
+      votes = t.votes;
+    }
+    votes.forEach(function (v) {
+      if (v.c >= 0 && v.c < counts.length) {
+        counts[v.c]++;
+        if (v.m) comments.unshift({ c: v.c, m: v.m, sample: false });
+      }
+    });
+    var total = counts.reduce(function (a, b) { return a + b; }, 0);
+    var max = Math.max.apply(null, counts.concat([0]));
+    var leaders = counts.map(function (n, i) { return n === max && max > 0 ? i : -1; }).filter(function (i) { return i >= 0; });
+
+    $("results-sample-flag").hidden = !isDemo;
+    $("results-title").textContent = title;
+    $("results-sub").textContent = isDemo
+      ? "Demo poll. Bars include made-up sample votes plus any test votes you cast on this device."
+      : "Your test. Only votes cast as a test viewer in this browser are counted.";
+    $("stat-total").textContent = String(total);
+    $("stat-total-label").textContent = isDemo ? "total demo votes (incl. sample)" : "total demo votes";
+    $("stat-verdict").textContent = total === 0 ? "No votes yet" :
+      leaders.length > 1 ? "Tie: " + leaders.map(function (i) { return options[i].label.replace("Opening ", ""); }).join(" & ") :
+      options[leaders[0]].label + " leads";
+
+    var list = $("result-list");
+    list.textContent = "";
+    options.forEach(function (o, i) {
+      var p = pct(counts[i], total);
+      var isLeader = leaders.indexOf(i) >= 0 && leaders.length === 1;
+      var fill = el("div", { className: "bar-fill" });
+      list.appendChild(el("li", { className: "result-item" + (isLeader ? " leader" : "") }, [
+        el("div", { className: "top" }, [
+          el("span", { className: "who" }, [o.label, isLeader ? el("span", { className: "lead-tag", text: "✓ verdict" }) : null, el("span", { className: "fname", text: o.name })]),
+          el("span", { className: "num", text: counts[i] + " vote" + (counts[i] === 1 ? "" : "s") + " · " + p + "%" })
+        ]),
+        el("div", { className: "bar-track", role: "img", "aria-label": o.label + ": " + p + " percent, " + counts[i] + " of " + total + " votes" }, [fill])
+      ]));
+      // Animate bar width after insertion (reduced-motion users get an instant change via CSS).
+      requestAnimationFrame(function () { requestAnimationFrame(function () { fill.style.width = p + "%"; }); });
+    });
+
+    var cl = $("comment-list");
+    cl.textContent = "";
+    if (!comments.length) {
+      cl.appendChild(el("li", { className: "empty", text: "No comments yet. Comments are optional when voting." }));
+    } else {
+      comments.forEach(function (c) {
+        cl.appendChild(el("li", null, [
+          el("span", { className: "c-for", text: "Voted " + (options[c.c] ? options[c.c].label : "?") + (c.sample ? " · sample comment" : " · your test-viewer vote") }),
+          c.m
+        ]));
+      });
+    }
+
+    var hasClips = state.clips.length >= MIN_CLIPS;
+    $("btn-results-vote").hidden = !isDemo && !hasClips;
+    $("results-note").textContent = isDemo
+      ? "Sample data is invented for illustration. Real polling with other viewers isn’t available in this prototype."
+      : (hasClips
+          ? "These votes came from this device only. Nothing was shared or sent anywhere."
+          : "These votes came from this device only. Your video files aren’t loaded right now (they clear on refresh), so choose them again to keep testing.");
+  }
+
+  $("btn-results-vote").addEventListener("click", function () { openVoter(state.mode || "demo"); });
+
+  function resetCreate() {
+    state.clips.forEach(releaseClip);
+    state.clips = [];
+    titleInput.value = "";
+    $("title-count").textContent = "0 / 80";
+    hideCreateError();
+    renderClips();
+  }
+
+  $("btn-create-another").addEventListener("click", function () {
+    pauseAllVideos();
+    // Clear the voter grid first so no <video> still points at a URL we revoke.
+    $("vote-options").textContent = "";
+    resetCreate();
+    var data = loadData(); data.test = null; saveData(data);
+    show("create");
+  });
+
+  // ---------- navigation & global controls ----------
+  Array.prototype.forEach.call(document.querySelectorAll("[data-go]"), function (b) {
+    b.addEventListener("click", function () { show(b.getAttribute("data-go")); });
+  });
+  $("btn-try-demo").addEventListener("click", function () { openVoter("demo"); });
+
+  var statusTimer = null;
+  function setStatus(msg) {
+    var s = $("global-status");
+    s.textContent = msg;
+    clearTimeout(statusTimer);
+    statusTimer = setTimeout(function () { s.textContent = ""; }, 5000);
+  }
+
+  $("btn-clear").addEventListener("click", function () {
+    clearData();
+    if (state.lastScreen === "results") renderResults(state.mode);
+    setStatus("Local demo data cleared (saved titles, votes and comments). Clips you selected stay loaded until you remove them or leave the page.");
+  });
+
+  // Release any object URLs when the page goes away.
+  window.addEventListener("pagehide", function (e) { if (!e.persisted) state.clips.forEach(releaseClip); });
+
+  if (!canStore) {
+    setStatus("This browser blocks local storage for files opened from disk, so votes last only until you close the tab.");
+  }
+
+  renderClips();
+})();
+</script>
+</body>
+</html>

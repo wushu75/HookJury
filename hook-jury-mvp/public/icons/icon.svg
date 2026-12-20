@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Hook Jury">
+  <rect width="512" height="512" rx="112" fill="#6957F5"/>
+  <circle cx="256" cy="256" r="150" fill="#D7FF4F" stroke="#171723" stroke-width="18"/>
+  <path d="M220 180 L340 256 L220 332 Z" fill="#171723" stroke="#171723" stroke-width="16" stroke-linejoin="round"/>
+  <circle cx="392" cy="120" r="34" fill="#FF766B" stroke="#171723" stroke-width="12"/>
+</svg>

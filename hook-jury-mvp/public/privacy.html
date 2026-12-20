@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Hook Jury · Privacy notice</title>
+  <meta name="theme-color" content="#171723">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+  <header class="topbar"><div class="inner">
+    <a class="brand" href="/"><img src="/icons/icon.svg" alt="" width="32" height="32">Hook Jury</a>
+    <nav aria-label="Main"><a href="/app">My tests</a></nav>
+  </div></header>
+  <main id="main">
+    <h1>Privacy notice</h1>
+    <p class="muted">Plain-language summary of how Hook Jury handles your data. Last updated: December 2026.</p>
+
+    <h2>The short version</h2>
+    <ul>
+      <li>Tests are <strong>unlisted</strong>. Anyone who has a test's link can watch its clips and vote. No one else can find it.</li>
+      <li>Clips are stored privately and encrypted, and are only played through links that expire after a few minutes. They are never public or searchable.</li>
+      <li>Clips are <strong>deleted automatically</strong> when voting closes, or 7 days after upload at the latest. Creators can delete them sooner.</li>
+      <li>We never use videos, votes or comments for AI training or advertising, and we never sell data. We don't use ad trackers or analytics trackers.</li>
+      <li>We can't stop people who have a link from taking screenshots or recording their screen.</li>
+    </ul>
+
+    <h2>What we store</h2>
+    <h3>Creators</h3>
+    <ul>
+      <li>Your email address and a salted hash of your password (never the password itself).</li>
+      <li>Your tests: title, voting window, private labels and notes, and the uploaded clips while voting is open.</li>
+      <li>A count of tests you published each month, so we can apply plan limits.</li>
+      <li>If you subscribe: your Stripe customer and subscription IDs and the subscription status. Card details are handled by Stripe and never reach our servers.</li>
+      <li>A login session cookie.</li>
+    </ul>
+    <h3>Voters</h3>
+    <ul>
+      <li>Your vote and your optional reason. Creators see totals and reasons, but never who voted.</li>
+      <li>A random cookie on your browser that helps prevent repeat votes. We store it only in a scrambled (hashed) form that is different for every test. We don't store your IP address with your vote and we don't use device fingerprinting. Clearing your cookies or using another browser lets you vote again, so this protection is best-effort.</li>
+    </ul>
+    <h3>Clip metadata</h3>
+    <p>Every uploaded clip is re-written on our server with its metadata removed, including GPS location, device model and recording dates. The original upload is deleted right after processing.</p>
+
+    <h2>How long we keep it</h2>
+    <ul>
+      <li><strong>Clips:</strong> deleted when voting closes (when its time runs out, or when you close it), or 7 days after upload, whichever comes first. Clips in unpublished drafts are deleted after 24 hours.</li>
+      <li><strong>Votes and reasons:</strong> on the Free plan, deleted 30 days after a test closes. On the Creator plan, kept until you delete the test or your account. If you downgrade, the Free plan's 30-day window starts again.</li>
+      <li><strong>Accounts:</strong> kept until you delete them.</li>
+      <li><strong>Server logs:</strong> short-lived operational logs from our hosting provider. We don't log the contents of clips, votes or comments.</li>
+    </ul>
+
+    <h2>Your controls</h2>
+    <ul>
+      <li>Close a test at any time. This stops voting and deletes its clips immediately.</li>
+      <li>Delete a test at any time. This removes its clips, votes and comments.</li>
+      <li>Delete your account from the Account page. This removes everything above and cancels any subscription. Stripe keeps billing records that it is legally required to keep.</li>
+    </ul>
+
+    <h2>Security</h2>
+    <p>All traffic is encrypted with HTTPS. Clips are encrypted at rest in private object storage, and the database is stored on encrypted disks. Every request for a test or its results is checked on our servers to confirm it comes from the owner.</p>
+
+    <h2>Service providers</h2>
+    <p>We use a hosting provider, a private object-storage provider and Stripe for payments. They process data only to run Hook Jury for us.</p>
+
+    <h2>Contact</h2>
+    <p>Questions or requests: <span id="privacy-contact">privacy@your-domain.example</span>. Replace this address before launch.</p>
+  </main>
+  <footer class="site"><div class="inner"><span>Hook Jury · Test the first few seconds before you post.</span><span><a href="/privacy">Privacy</a></span></div></footer>
+</body>
+</html>

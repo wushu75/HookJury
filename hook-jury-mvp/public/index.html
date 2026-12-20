@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Hook Jury · Test the first few seconds before you post</title>
+  <meta name="description" content="Hook Jury lets short-form video creators privately compare two or three alternative openings with real people before publishing.">
+  <meta name="theme-color" content="#171723">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="/css/app.css">
+  <script src="/js/common.js" defer></script>
+  <script src="/js/landing.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topbar"><div class="inner">
+    <a class="brand" href="/"><img src="/icons/icon.svg" alt="" width="32" height="32">Hook Jury</a>
+    <nav aria-label="Main"><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="/app" id="nav-app">Log in</a></nav>
+  </div></header>
+
+  <div class="hero"><div class="inner">
+    <div>
+      <span class="stamp lime">Verdict before you post</span>
+      <h1>Test the <mark>first few seconds</mark> before you post.</h1>
+      <p class="lead">Upload two or three versions of your opening. Send a private link to people you trust. They watch, they vote, and you see which hook makes them want to keep watching.</p>
+      <div class="row">
+        <a class="btn lime" href="/app#/signup">Start a free test</a>
+        <a class="btn" href="#how">See how it works</a>
+      </div>
+      <p class="hint" style="color:#ecebff;margin-top:12px">Free plan: <span data-plan="free.testsPerMonth">3</span> tests a month. Voters never need an account.</p>
+    </div>
+    <div class="verdict-demo" aria-hidden="true">
+      <strong>“Morning routine” · 24 votes</strong>
+      <div style="margin-top:10px">Opening A: cold open</div><div class="bar win"><span style="width:63%"></span></div>
+      <div>Opening B: question hook</div><div class="bar"><span style="width:25%"></span></div>
+      <div>Opening C: text on screen</div><div class="bar"><span style="width:12%"></span></div>
+      <span class="stamp violet">The jury has spoken</span>
+    </div>
+  </div></div>
+
+  <main id="main">
+    <section class="block" id="how" aria-labelledby="how-h">
+      <h2 id="how-h">How it works</h2>
+      <div class="grid3">
+        <div class="card"><div class="step-num">1</div><h3>Upload your openings</h3><p>Add two or three short clips of the same video's first few seconds, up to 30 seconds each.</p></div>
+        <div class="card"><div class="step-num">2</div><h3>Share a private link</h3><p>You get an unlisted link that can't be guessed. Send it to friends, collaborators or your community.</p></div>
+        <div class="card"><div class="step-num">3</div><h3>Read the verdict</h3><p>Voters see the openings in random order and pick the one that makes them want to keep watching. They can add a short reason.</p></div>
+      </div>
+      <p class="notice" style="margin-top:20px"><strong>Honest note:</strong> Hook Jury gathers opinions from the people you invite. It doesn't predict virality, and a small, informal poll isn't statistically significant. Treat the result as useful feedback, not a guarantee.</p>
+    </section>
+
+    <section class="block privacy-box" aria-labelledby="privacy-h">
+      <h2 id="privacy-h">Private by design</h2>
+      <ul>
+        <li>Tests are unlisted. Anyone you give the link to can watch and vote, and no one else can find it.</li>
+        <li>Your clips are kept in private storage, played only through links that expire after a few minutes, and never made public or searchable.</li>
+        <li>Clips are deleted automatically when voting closes, or 7 days after upload at the latest. You can delete them sooner.</li>
+        <li>We never use your videos, votes or comments for AI training or advertising, and we never sell data. There are no ad trackers.</li>
+        <li>Location and other metadata are stripped from every upload.</li>
+        <li>We can't stop viewers from taking screenshots or recording their screen, so only share links with people you trust.</li>
+      </ul>
+      <p><a href="/privacy">Read the full privacy notice</a></p>
+    </section>
+
+    <section class="block" id="pricing" aria-labelledby="pricing-h">
+      <h2 id="pricing-h">Pricing</h2>
+      <div class="grid3">
+        <div class="card">
+          <span class="stamp violet">Free</span>
+          <p class="price-tag">Free</p>
+          <ul><li><span data-plan="free.testsPerMonth">3</span> tests a month</li><li>2–3 openings per test</li><li>Results kept for <span data-plan="free.resultRetentionDaysAfterClose">30</span> days after a test closes</li><li>Voting is always free</li></ul>
+          <a class="btn block" href="/app#/signup">Start free</a>
+        </div>
+        <div class="card">
+          <span class="stamp lime">Creator</span>
+          <p class="price-tag" id="creator-price" aria-live="polite">…</p>
+          <p class="hint" id="creator-price-note"></p>
+          <ul><li>Up to <span data-plan="creator.testsPerMonth">40</span> tests a month</li><li>Saved result history, kept until you delete it</li><li>Private notes for each test and CSV export</li></ul>
+          <a class="btn primary block" href="/app#/account">Get Creator</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site"><div class="inner">
+    <span>Hook Jury · Test the first few seconds before you post.</span>
+    <span><a href="/privacy">Privacy</a></span>
+  </div></footer>
+</body>
+</html>
