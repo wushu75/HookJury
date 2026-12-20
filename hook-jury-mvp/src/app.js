@@ -9,6 +9,7 @@ import { pollRoutes } from './routes/polls.js';
 import { voteRoutes } from './routes/vote.js';
 import { accountRoutes } from './routes/account.js';
 import { billingRoutes, stripeWebhook } from './routes/billing.js';
+import { serveLocal } from './storage/local.js';
 
 /**
  * Builds the Express app. Dependencies are injected so tests can use an
@@ -105,6 +106,7 @@ export function createApp({ db, cfg, storage, stripe = null, log = console, rate
       privateNotes: !!cfg.plans[k].privateNotes,
     });
     res.json({
+      testMode: cfg.testMode,
       videoMaxRetentionDays: cfg.video.maxRetentionDays,
       draftRetentionHours: cfg.video.draftRetentionHours,
       maxClipSeconds: cfg.video.maxDurationSeconds,
@@ -120,9 +122,8 @@ export function createApp({ db, cfg, storage, stripe = null, log = console, rate
     app.get('/media/clips/:file', (req, res, next) => {
       const key = `clips/${req.params.file}`;
       if (!storage.verify(key, req.query.e, req.query.s)) return next(new HttpError(403, 'This link has expired.'));
-      res.sendFile(storage.localPath(key), {
-        headers: { 'Content-Type': key.endsWith('.webm') ? 'video/webm' : 'video/mp4', 'Content-Disposition': 'inline' },
-      }, (err) => { if (err && !res.headersSent) next(new HttpError(404, 'Not found.')); });
+      res.set({ 'Content-Type': key.endsWith('.webm') ? 'video/webm' : 'video/mp4', 'Content-Disposition': 'inline' });
+      serveLocal(storage, key, req, res).catch(() => { if (!res.headersSent) next(new HttpError(404, 'Not found.')); else res.destroy(); });
     });
   }
 

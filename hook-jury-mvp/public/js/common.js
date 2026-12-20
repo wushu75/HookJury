@@ -48,6 +48,15 @@ window.HJ = (() => {
 
   const fmtDate = (t) => new Date(t).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' });
 
+  // Trial deployments show a banner on every page.
+  api('/api/site').then((site) => {
+    if (!site.testMode || document.getElementById('test-banner')) return;
+    const b = h('div', { id: 'test-banner', class: 'test-banner', role: 'note' },
+      h('strong', {}, 'Test version. '),
+      'Hook Jury is being trialled with invited testers. Payments use Stripe test mode, so no real money is charged. Tests and data may be reset.');
+    document.body.prepend(b);
+  }).catch(() => {});
+
   if ('serviceWorker' in navigator && location.protocol !== 'file:') {
     window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
   }

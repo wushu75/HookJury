@@ -190,3 +190,4 @@ dialog::backdrop { background: rgba(23,23,35,.6); }
 .faq details[open] summary { border-bottom: 2px dashed var(--line); margin-bottom: 12px; }
 footer.site nav { display: flex; gap: 16px; }
 @media (max-width: 420px) { .landing .topbar nav a[href="#how"] { display: none; } }
+.test-banner { background: var(--lime); color: var(--ink); border-bottom: 2px solid var(--ink); padding: 8px 20px; text-align: center; font-size: .9rem; }

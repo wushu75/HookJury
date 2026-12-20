@@ -60,13 +60,13 @@
     </ul>
 
     <h2>Security</h2>
-    <p>All traffic is encrypted with HTTPS. Clips are encrypted at rest in private object storage, and the database is stored on encrypted disks. Every request for a test or its results is checked on our servers to confirm it comes from the owner.</p>
+    <p>All traffic is encrypted with HTTPS. Clips are encrypted at rest with AES-256, either by our storage provider or by Hook Jury itself before they are written to disk. The database, which holds account emails, votes and comments, is stored on our hosting provider's private disk and is never publicly accessible. Every request for a test or its results is checked on our servers to confirm it comes from the owner.</p>
 
     <h2>Service providers</h2>
     <p>We use a hosting provider, a private object-storage provider and Stripe for payments. They process data only to run Hook Jury for us.</p>
 
     <h2>Contact</h2>
-    <p>Questions or requests: <span id="privacy-contact">privacy@your-domain.example</span>. Replace this address before launch.</p>
+    <p>Questions or requests: <a id="privacy-contact" href="mailto:tpnymomoh@icloud.com">tpnymomoh@icloud.com</a></p>
   </main>
   <footer class="site"><div class="inner"><span>Hook Jury · Test the first few seconds before you post.</span><span><a href="/privacy">Privacy</a></span></div></footer>
 </body>

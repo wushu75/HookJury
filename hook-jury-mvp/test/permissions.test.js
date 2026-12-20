@@ -88,7 +88,7 @@ test('media links are signed and expire', async () => {
 });
 
 test('uploads are validated and stripped of location metadata', async () => {
-  const { app, cfg } = makeTestApp();
+  const { app, cfg, storage } = makeTestApp();
   const owner = await signup(app);
   const id = await createDraft(owner);
   const noConsent = await owner.post(`/api/polls/${id}/options`).set(H).attach('clip', fx.a);
@@ -101,8 +101,10 @@ test('uploads are validated and stripped of location metadata', async () => {
   const { execFileSync } = await import('node:child_process');
   const { storedFiles } = await import('./helpers.js');
   const [file] = storedFiles(cfg);
-  const tags = JSON.parse(execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format_tags', '-of', 'json',
-    `${cfg.storage.localDir}/clips/${file}`]).toString()).format.tags || {};
+  const plain = `${cfg.storage.localDir}/decrypted-check.mp4`;
+  await storage.readToFile(`clips/${file}`, plain);
+  const tags = JSON.parse(execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format_tags', '-of', 'json', plain])
+    .toString()).format.tags || {};
   assert.equal(tags.location, undefined);
   assert.equal(tags.title, undefined);
 });
@@ -112,4 +114,30 @@ test('upload size limit is enforced', async () => {
   const owner = await signup(app);
   const id = await createDraft(owner);
   assert.equal((await uploadClip(owner, id, fx.a)).status, 413);
+});
+
+test('clips are encrypted at rest and served with byte ranges', async () => {
+  const fs = await import('node:fs');
+  const { app, cfg, storage } = makeTestApp();
+  const owner = await signup(app);
+  const { token } = await publishedPoll(owner, fx);
+  const { storedFiles } = await import('./helpers.js');
+  const file = storedFiles(cfg)[0];
+  const raw = fs.readFileSync(`${cfg.storage.localDir}/clips/${file}`);
+  assert.ok(!raw.includes(Buffer.from('ftyp')), 'stored bytes must not contain plaintext MP4 boxes');
+
+  const v = await request(app).get(`/api/v/${token}`);
+  const url = v.body.options.find((o) => true).url;
+  const full = await request(app).get(url).buffer(true).parse((res, cb) => { const c = []; res.on('data', (d) => c.push(d)); res.on('end', () => cb(null, Buffer.concat(c))); });
+  assert.equal(full.status, 200);
+  assert.equal(full.body.toString('latin1', 4, 8), 'ftyp');
+  assert.equal(Number(full.headers['content-length']), full.body.length);
+  const part = await request(app).get(url).set('Range', 'bytes=37-1000').buffer(true).parse((res, cb) => { const c = []; res.on('data', (d) => c.push(d)); res.on('end', () => cb(null, Buffer.concat(c))); });
+  assert.equal(part.status, 206);
+  assert.equal(part.headers['content-range'], `bytes 37-1000/${full.body.length}`);
+  assert.ok(part.body.equals(full.body.subarray(37, 1001)));
+  const tail = await request(app).get(url).set('Range', 'bytes=-50').buffer(true).parse((res, cb) => { const c = []; res.on('data', (d) => c.push(d)); res.on('end', () => cb(null, Buffer.concat(c))); });
+  assert.ok(tail.body.equals(full.body.subarray(full.body.length - 50)));
+  assert.equal((await request(app).get(url).set('Range', 'bytes=999999999-')).status, 416);
+  assert.ok(storage);
 });

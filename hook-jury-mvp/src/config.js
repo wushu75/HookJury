@@ -34,7 +34,9 @@ export function loadConfig(env = process.env, overrides = {}) {
     root: ROOT,
     isProd,
     port: int(env.PORT, 3000),
-    appUrl: (env.APP_URL || 'http://localhost:3000').replace(/\/$/, ''),
+    appUrl: (env.APP_URL || env.RENDER_EXTERNAL_URL || 'http://localhost:3000').replace(/\/$/, ''),
+    // Shows a 'test version' banner on every page (for trial deployments).
+    testMode: env.TEST_MODE === 'true',
     appSecret,
     trustProxy: env.TRUST_PROXY ? (env.TRUST_PROXY === 'true' ? true : env.TRUST_PROXY) : false,
     databasePath: env.DATABASE_PATH || path.join(ROOT, 'data/hookjury.sqlite'),
@@ -42,6 +44,7 @@ export function loadConfig(env = process.env, overrides = {}) {
     storage: {
       driver: env.STORAGE_DRIVER || 'local',
       localDir: env.LOCAL_STORAGE_DIR || path.join(ROOT, 'data/storage'),
+      encryptionKey: env.STORAGE_ENCRYPTION_KEY || '',
       s3: {
         bucket: env.S3_BUCKET,
         region: env.S3_REGION || 'auto',

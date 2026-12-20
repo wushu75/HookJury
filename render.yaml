@@ -1,0 +1,39 @@
+# Render Blueprint: Hook Jury TEST-MODE deployment.
+# Render Dashboard -> New -> Blueprint -> pick this repo -> Apply.
+# Stripe values are optional; if set they must be TEST keys (sk_test_...).
+services:
+  - type: web
+    name: hook-jury-test
+    runtime: docker
+    rootDir: hook-jury-mvp
+    plan: 0.5c-512mb          # persistent disks need a paid instance (~US$7/month)
+    healthCheckPath: /healthz
+    disk:
+      name: hookjury-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: TEST_MODE
+        value: "true"
+      - key: TRUST_PROXY
+        value: "1"
+      - key: APP_SECRET
+        generateValue: true
+      - key: STORAGE_ENCRYPTION_KEY
+        generateValue: true
+      - key: STORAGE_DRIVER
+        value: local
+      - key: ALLOW_LOCAL_STORAGE_IN_PRODUCTION
+        value: "true"
+      - key: DATABASE_PATH
+        value: /var/data/hookjury.sqlite
+      - key: LOCAL_STORAGE_DIR
+        value: /var/data/storage
+      - key: STRIPE_ALLOW_LIVE
+        value: "false"
+      - key: STRIPE_SECRET_KEY
+        sync: false
+      - key: STRIPE_WEBHOOK_SECRET
+        sync: false
+      - key: STRIPE_PRICE_CREATOR_FALLBACK
+        sync: false
