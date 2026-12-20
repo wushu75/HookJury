@@ -95,6 +95,23 @@ export function createApp({ db, cfg, storage, stripe = null, log = console, rate
   app.use('/api/polls', pollRoutes(deps));
   app.use('/api/v', voteRoutes(deps));
   app.use('/api/billing', billingRoutes(deps));
+  // Public, non-personal settings so marketing pages state the real configured values.
+  app.get('/api/site', (_req, res) => {
+    const plan = (k) => ({
+      name: cfg.plans[k].name,
+      testsPerMonth: cfg.plans[k].testsPerMonth,
+      resultRetentionDaysAfterClose: cfg.plans[k].resultRetentionDaysAfterClose,
+      csvExport: !!cfg.plans[k].csvExport,
+      privateNotes: !!cfg.plans[k].privateNotes,
+    });
+    res.json({
+      videoMaxRetentionDays: cfg.video.maxRetentionDays,
+      draftRetentionHours: cfg.video.draftRetentionHours,
+      maxClipSeconds: cfg.video.maxDurationSeconds,
+      maxOptions: cfg.poll.maxOptions,
+      plans: { free: plan('free'), creator: plan('creator') },
+    });
+  });
   app.get('/healthz', (_req, res) => res.json({ ok: true }));
   app.use('/api', (_req, _res, next) => next(new HttpError(404, 'Not found.')));
 

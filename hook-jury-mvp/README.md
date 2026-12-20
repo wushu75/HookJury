@@ -35,6 +35,10 @@ public/             landing, app, voter page, privacy notice, sw.js, manifest, i
 test/               automated tests
 ```
 
+## Static preview (GitHub Pages)
+
+`docs/index.html` is a self-contained copy of the landing page with CSS and icon inlined and the configured plan values written in. It makes no server calls, so it can be served by GitHub Pages from the `docs/` folder. `docs/privacy.html` is the matching privacy notice. These files are generated from `public/` and `config/`, so regenerate them if you change the landing page, plans or prices. The real app serves `public/index.html`.
+
 ## Local setup
 
 Requirements: Node 22.9+ and ffmpeg (which includes ffprobe) on your PATH. Install ffmpeg with `brew install ffmpeg`, `apt install ffmpeg`, or from ffmpeg.org.

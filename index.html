@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Hook Jury · Pick the opening that makes people stay</title>
+  <meta name="description" content="Compare two or three short-form video openings with quick feedback from people you invite, before you post. Private voting links, no account needed to vote.">
+  <meta name="theme-color" content="#171723">
+  <!-- TODO(launch): add <link rel="canonical" href="https://YOUR-DOMAIN/"> once the production domain is known. -->
+
+  <!-- Social previews -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Hook Jury">
+  <meta property="og:title" content="Hook Jury · Pick the opening that makes people stay">
+  <meta property="og:description" content="Test the first few seconds before you post. Compare two or three openings with quick feedback from people you invite.">
+  <!-- TODO(launch): Open Graph needs absolute URLs. Prefix og:image and add og:url with the production domain. -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Hook Jury · Pick the opening that makes people stay">
+  <meta name="twitter:description" content="Test the first few seconds before you post.">
+  <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9Ikhvb2sgSnVyeSI+CiAgPHJlY3Qgd2lkdGg9IjUxMiIgaGVpZ2h0PSI1MTIiIHJ4PSIxMTIiIGZpbGw9IiM2OTU3RjUiLz4KICA8Y2lyY2xlIGN4PSIyNTYiIGN5PSIyNTYiIHI9IjE1MCIgZmlsbD0iI0Q3RkY0RiIgc3Ryb2tlPSIjMTcxNzIzIiBzdHJva2Utd2lkdGg9IjE4Ii8+CiAgPHBhdGggZD0iTTIyMCAxODAgTDM0MCAyNTYgTDIyMCAzMzIgWiIgZmlsbD0iIzE3MTcyMyIgc3Ryb2tlPSIjMTcxNzIzIiBzdHJva2Utd2lkdGg9IjE2IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgPGNpcmNsZSBjeD0iMzkyIiBjeT0iMTIwIiByPSIzNCIgZmlsbD0iI0ZGNzY2QiIgc3Ryb2tlPSIjMTcxNzIzIiBzdHJva2Utd2lkdGg9IjEyIi8+Cjwvc3ZnPg==" type="image/svg+xml">
+  <style>
+:root {
+  --ink: #171723;
+  --violet: #6957F5;
+  --violet-dark: #4E3BE0;
+  --lime: #D7FF4F;
+  --white: #F7F7F2;
+  --coral: #FF766B;
+  --ink-70: #4a4a58;
+  --line: #e2e2da;
+  --card: #ffffff;
+  --radius: 18px;
+  --shadow: 0 2px 0 var(--ink);
+  --font: ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; font-family: var(--font); color: var(--ink); background: var(--white);
+  line-height: 1.5; font-size: 1rem; min-height: 100vh; display: flex; flex-direction: column;
+}
+main { flex: 1; width: 100%; max-width: 980px; margin: 0 auto; padding: 24px 20px 64px; }
+h1, h2, h3 { line-height: 1.15; margin: 0 0 .5em; letter-spacing: -0.02em; }
+h1 { font-size: clamp(2rem, 6vw, 3.4rem); font-weight: 900; }
+h2 { font-size: clamp(1.4rem, 3.5vw, 2rem); font-weight: 850; }
+h3 { font-size: 1.15rem; font-weight: 800; }
+p { margin: 0 0 1em; }
+a { color: var(--violet-dark); text-underline-offset: 3px; }
+small, .muted { color: var(--ink-70); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+:focus-visible { outline: 3px solid var(--violet); outline-offset: 3px; border-radius: 6px; }
+.skip { position: absolute; left: -999px; top: 8px; background: var(--lime); padding: 8px 12px; z-index: 10; }
+.skip:focus { left: 8px; }
+
+/* Header / footer */
+.topbar { background: var(--ink); color: var(--white); }
+.topbar .inner { max-width: 980px; margin: 0 auto; padding: 14px 20px; display: flex; align-items: center; gap: 16px; }
+.brand { white-space: nowrap; flex: none; display: flex; align-items: center; gap: 10px; color: var(--white); text-decoration: none; font-weight: 900; font-size: 1.2rem; letter-spacing: -0.02em; }
+.brand img { width: 32px; height: 32px; border-radius: 9px; }
+.topbar nav { margin-left: auto; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.topbar nav a { color: var(--white); text-decoration: none; padding: 8px 10px; border-radius: 10px; font-weight: 650; }
+@media (max-width: 420px) { .topbar nav a { padding: 8px 6px; font-size: .92rem; } .topbar .inner { gap: 8px; } }
+.topbar nav a:hover { background: rgba(255,255,255,.1); }
+footer.site { background: var(--ink); color: #c9c9d6; padding: 28px 20px; font-size: .9rem; }
+footer.site .inner { max-width: 980px; margin: 0 auto; display: flex; gap: 16px; flex-wrap: wrap; justify-content: space-between; }
+footer.site a { color: var(--lime); }
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 20px;
+  border-radius: 14px; border: 2px solid var(--ink); background: var(--card); color: var(--ink);
+  font: inherit; font-weight: 800; cursor: pointer; text-decoration: none; box-shadow: var(--shadow);
+  transition: transform .08s ease, box-shadow .08s ease;
+}
+.btn:hover { transform: translateY(-1px); box-shadow: 0 3px 0 var(--ink); }
+.btn:active { transform: translateY(2px); box-shadow: 0 0 0 var(--ink); }
+.btn[disabled] { opacity: .5; cursor: not-allowed; transform: none; }
+.btn.primary { background: var(--violet); color: #fff; }
+.btn.lime { background: var(--lime); }
+.btn.danger { background: var(--coral); }
+.btn.ghost { box-shadow: none; border-color: transparent; background: transparent; text-decoration: underline; }
+.btn.small { min-height: 38px; padding: 0 14px; font-size: .92rem; border-radius: 11px; }
+.btn.block { width: 100%; }
+.row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+
+/* Cards, stamps */
+.card { background: var(--card); border: 2px solid var(--ink); border-radius: var(--radius); padding: 20px; box-shadow: 0 4px 0 var(--ink); }
+.card + .card { margin-top: 18px; }
+.stamp {
+  display: inline-block; font-weight: 900; text-transform: uppercase; letter-spacing: .08em; font-size: .78rem;
+  padding: 4px 10px; border: 2px dashed currentColor; border-radius: 8px; transform: rotate(-3deg);
+}
+.stamp.lime { background: var(--lime); color: var(--ink); border-color: var(--ink); }
+.stamp.violet { color: var(--violet-dark); }
+.stamp.coral { color: #c9392f; }
+.pill { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: .8rem; font-weight: 800; background: var(--line); }
+.pill.open { background: var(--lime); }
+.pill.closed { background: #ddd; }
+.pill.draft { background: #efeaff; color: var(--violet-dark); }
+
+/* Hero */
+.hero { background: var(--violet); color: #fff; border-bottom: 2px solid var(--ink); }
+.hero .inner { max-width: 980px; margin: 0 auto; padding: 56px 20px 64px; display: grid; gap: 32px; grid-template-columns: 1.2fr .8fr; align-items: center; }
+.hero h1 { color: #fff; }
+.hero h1 mark { background: var(--lime); color: var(--ink); padding: 0 .15em; border-radius: 8px; }
+.hero p.lead { font-size: 1.2rem; max-width: 36ch; }
+.hero .btn { border-color: var(--ink); }
+.verdict-demo { background: var(--white); color: var(--ink); border: 2px solid var(--ink); border-radius: 22px; padding: 18px; box-shadow: 0 6px 0 var(--ink); transform: rotate(2deg); }
+.verdict-demo .bar { height: 14px; border-radius: 8px; background: var(--line); overflow: hidden; margin: 6px 0 12px; }
+.verdict-demo .bar span { display: block; height: 100%; background: var(--violet); }
+.verdict-demo .bar.win span { background: var(--lime); border-right: 2px solid var(--ink); }
+@media (max-width: 760px) { .hero .inner { grid-template-columns: 1fr; padding: 36px 20px 44px; } .verdict-demo { transform: none; } }
+
+.grid3 { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+.step-num { display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--lime); border: 2px solid var(--ink); font-weight: 900; margin-bottom: 8px; }
+section.block { margin: 48px 0; }
+.privacy-box { background: var(--ink); color: var(--white); border-radius: var(--radius); padding: 24px; }
+.privacy-box h2 { color: var(--lime); }
+.privacy-box li { margin-bottom: 6px; }
+.price-tag { font-size: 2.2rem; font-weight: 900; letter-spacing: -0.03em; }
+
+/* Forms */
+form .field { margin-bottom: 16px; }
+label { display: block; font-weight: 750; margin-bottom: 6px; }
+input[type=text], input[type=email], input[type=password], select, textarea {
+  width: 100%; min-height: 48px; padding: 10px 14px; border: 2px solid var(--ink); border-radius: 12px;
+  font: inherit; background: #fff; color: var(--ink);
+}
+textarea { min-height: 96px; resize: vertical; }
+.check { display: flex; gap: 10px; align-items: flex-start; font-weight: 500; }
+.check input { width: 22px; height: 22px; margin-top: 2px; flex: none; accent-color: var(--violet); }
+.hint { font-size: .88rem; color: var(--ink-70); margin-top: 4px; }
+.notice { background: #efeaff; border-left: 5px solid var(--violet); padding: 12px 14px; border-radius: 10px; font-size: .92rem; margin: 12px 0; }
+.notice.warn { background: #fff0ee; border-color: var(--coral); }
+.notice.ok { background: #f4ffd6; border-color: #7ea300; }
+
+/* Status states */
+.status { padding: 12px 14px; border-radius: 12px; margin: 12px 0; font-weight: 650; }
+.status.error { background: #fff0ee; border: 2px solid var(--coral); }
+.status.success { background: #f4ffd6; border: 2px solid #7ea300; }
+.loading { display: flex; gap: 12px; align-items: center; padding: 40px 0; justify-content: center; color: var(--ink-70); }
+.spinner { width: 28px; height: 28px; border-radius: 50%; border: 4px solid var(--line); border-top-color: var(--violet); animation: spin .8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.empty { text-align: center; padding: 40px 20px; border: 2px dashed var(--ink-70); border-radius: var(--radius); }
+.progress { height: 12px; background: var(--line); border-radius: 8px; overflow: hidden; border: 2px solid var(--ink); }
+.progress span { display: block; height: 100%; width: 0; background: var(--lime); transition: width .15s; }
+
+/* Dashboard */
+.poll-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+.poll-list a { display: flex; gap: 12px; align-items: center; justify-content: space-between; padding: 16px 18px; background: #fff; border: 2px solid var(--ink); border-radius: 14px; text-decoration: none; color: var(--ink); }
+.poll-list a:hover { background: #fbfbf6; }
+.usage { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+
+/* Clips */
+.clips { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.clip { background: #fff; border: 2px solid var(--ink); border-radius: 16px; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+.clip video { width: 100%; aspect-ratio: 9 / 16; max-height: 60vh; background: var(--ink); border-radius: 10px; object-fit: contain; }
+.clip .label { font-weight: 900; font-size: 1.1rem; }
+.clip.selected { outline: 4px solid var(--violet); outline-offset: 2px; }
+.share-box { display: flex; gap: 8px; flex-wrap: wrap; }
+.share-box input { flex: 1 1 260px; font-family: ui-monospace, monospace; font-size: .85rem; }
+
+/* Results */
+.result-row { margin-bottom: 14px; }
+.result-row .top { display: flex; justify-content: space-between; font-weight: 800; }
+.result-bar { height: 22px; border: 2px solid var(--ink); border-radius: 10px; background: #fff; overflow: hidden; }
+.result-bar span { display: block; height: 100%; background: var(--violet); }
+.result-row.lead .result-bar span { background: var(--lime); }
+.comments { list-style: none; padding: 0; display: grid; gap: 10px; }
+.comments li { background: #fff; border: 2px solid var(--line); border-radius: 12px; padding: 10px 14px; }
+
+/* Voting */
+.vote-wrap { max-width: 1100px; }
+.vote-options { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.vote-choice { display: flex; gap: 10px; align-items: center; justify-content: center; min-height: 52px; border: 2px solid var(--ink); border-radius: 12px; cursor: pointer; font-weight: 900; background: var(--white); }
+.vote-choice input { width: 22px; height: 22px; accent-color: var(--violet); }
+.clip.selected .vote-choice { background: var(--lime); }
+.sticky-submit { position: sticky; bottom: 0; background: linear-gradient(transparent, var(--white) 30%); padding: 18px 0 8px; }
+.invite { background: var(--violet); color: #fff; border: 2px solid var(--ink); border-radius: var(--radius); padding: 20px; margin-top: 20px; }
+.invite a.btn { color: var(--ink); }
+
+dialog { border: 2px solid var(--ink); border-radius: var(--radius); padding: 22px; max-width: 460px; width: calc(100% - 32px); box-shadow: 0 6px 0 var(--ink); }
+dialog::backdrop { background: rgba(23,23,35,.6); }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } .verdict-demo, .stamp { transform: none; } }
+
+/* ---- Landing page ---- */
+.landing main { max-width: none; padding: 0; }
+.landing .wrap { max-width: 980px; margin: 0 auto; padding: 8px 20px 64px; }
+.hero .tagline { margin: 0 0 14px; }
+.hero .stamp { transform: rotate(-2deg); white-space: normal; }
+.hero p.lead { color: #fff; }
+.hero-link { color: #fff; font-weight: 800; padding: 12px 6px; text-decoration-thickness: 2px; }
+.hero-link:hover { color: var(--lime); }
+.hero :focus-visible { outline-color: var(--lime); }
+.verdict-demo { margin: 0; }
+.verdict-demo figcaption { margin-bottom: 10px; }
+.demo-row { display: flex; justify-content: space-between; font-weight: 700; font-size: .95rem; }
+.steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+.steps .card + .card { margin-top: 0; }
+.plans { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.plans .card + .card { margin-top: 0; }
+.plans .price-tag small { font-size: 1rem; font-weight: 700; color: var(--ink-70); }
+.privacy-box a { color: var(--lime); }
+.privacy-box :focus-visible { outline-color: var(--lime); }
+.faq { display: grid; gap: 12px; }
+.faq details { background: var(--card); border: 2px solid var(--ink); border-radius: 14px; padding: 0 18px; }
+.faq summary { cursor: pointer; font-weight: 800; padding: 16px 0; min-height: 48px; list-style-position: inside; }
+.faq details[open] summary { border-bottom: 2px dashed var(--line); margin-bottom: 12px; }
+footer.site nav { display: flex; gap: 16px; }
+@media (max-width: 420px) { .landing .topbar nav a[href="#how"] { display: none; } }
+
+.preview-note{background:var(--lime);color:var(--ink);border-bottom:2px solid var(--ink);padding:10px 20px;text-align:center;font-weight:700;font-size:.92rem}
+</style>
+</head>
+<body class="landing">
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="preview-note" id="preview-note" role="note">Static preview of the Hook Jury landing page. The app isn't deployed yet, so sign-up and account buttons don't lead anywhere.</div>
+  <header class="topbar"><div class="inner">
+    <a class="brand" href="index.html"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9Ikhvb2sgSnVyeSI+CiAgPHJlY3Qgd2lkdGg9IjUxMiIgaGVpZ2h0PSI1MTIiIHJ4PSIxMTIiIGZpbGw9IiM2OTU3RjUiLz4KICA8Y2lyY2xlIGN4PSIyNTYiIGN5PSIyNTYiIHI9IjE1MCIgZmlsbD0iI0Q3RkY0RiIgc3Ryb2tlPSIjMTcxNzIzIiBzdHJva2Utd2lkdGg9IjE4Ii8+CiAgPHBhdGggZD0iTTIyMCAxODAgTDM0MCAyNTYgTDIyMCAzMzIgWiIgZmlsbD0iIzE3MTcyMyIgc3Ryb2tlPSIjMTcxNzIzIiBzdHJva2Utd2lkdGg9IjE2IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgPGNpcmNsZSBjeD0iMzkyIiBjeT0iMTIwIiByPSIzNCIgZmlsbD0iI0ZGNzY2QiIgc3Ryb2tlPSIjMTcxNzIzIiBzdHJva2Utd2lkdGg9IjEyIi8+Cjwvc3ZnPg==" alt="" width="32" height="32">Hook Jury</a>
+    <nav aria-label="Main">
+      <a href="#how">How it works</a>
+      <a href="#pricing">Pricing</a>
+      
+    </nav>
+  </div></header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="hero-h"><div class="inner">
+      <div>
+        <p class="tagline"><span class="stamp lime">Test the first few seconds before you post.</span></p>
+        <h1 id="hero-h">Pick the opening that <mark>makes people stay.</mark></h1>
+        <p class="lead">Compare two or three video openings with quick feedback from people you invite, before you post.</p>
+        <div class="row">
+          <a class="btn lime" href="#preview-note">Start a free test</a>
+          <a class="hero-link" href="#how">See how it works</a>
+        </div>
+      </div>
+      <figure class="verdict-demo" aria-label="Example result: Opening A got 63 percent of 24 votes">
+        <figcaption><strong>“Morning routine”</strong> · 24 votes</figcaption>
+        <div class="demo-row"><span>Opening A</span><span>63%</span></div>
+        <div class="bar win"><span style="width:63%"></span></div>
+        <div class="demo-row"><span>Opening B</span><span>25%</span></div>
+        <div class="bar"><span style="width:25%"></span></div>
+        <div class="demo-row"><span>Opening C</span><span>12%</span></div>
+        <div class="bar"><span style="width:12%"></span></div>
+        <span class="stamp violet">Verdict: A</span>
+      </figure>
+    </div></section>
+
+    <div class="wrap">
+      <!-- How it works -->
+      <section class="block" id="how" aria-labelledby="how-h">
+        <h2 id="how-h">How it works</h2>
+        <ol class="steps">
+          <li class="card"><span class="step-num" aria-hidden="true">1</span><h3>Upload two or three alternate openings</h3>
+            <p>Add short versions of the same video's first few seconds, up to <span>30</span> seconds each.</p></li>
+          <li class="card"><span class="step-num" aria-hidden="true">2</span><h3>Share a private voting link</h3>
+            <p>Send the link to friends, collaborators or your community. They watch the openings in random order and pick one.</p></li>
+          <li class="card"><span class="step-num" aria-hidden="true">3</span><h3>Review votes and comments before publishing</h3>
+            <p>See which opening people chose and read their optional reasons, then post with more confidence.</p></li>
+        </ol>
+      </section>
+
+      <!-- Privacy -->
+      <section class="block privacy-box" id="privacy" aria-labelledby="privacy-h">
+        <h2 id="privacy-h">Private by default</h2>
+        <ul>
+          <li><strong>Voting needs no account.</strong> Voters just open your link. Hook Jury doesn't ask them for a name or email.</li>
+          <li><strong>The link is the key.</strong> Tests are unlisted and the link can't be guessed, but anyone who has it can watch the clips and vote, including people it's forwarded to. Share it only with people you trust.</li>
+          <li><strong>Clips don't stick around.</strong> Clips are deleted automatically when voting closes, or <span>7</span> days after upload at the latest. You can close or delete a test sooner.</li>
+          <li><strong>We can't block screenshots.</strong> No website can stop viewers from taking screenshots or recording their screen.</li>
+          <li><strong>Your clips stay yours.</strong> As our privacy notice states, videos, votes and comments are not used for AI training or advertising and are not sold, and the site has no ad trackers.</li>
+        </ul>
+        <p><a href="privacy.html">Read the privacy notice</a></p>
+      </section>
+
+      <!-- Pricing: prices come from config/pricing.json via the server; hidden if unavailable. -->
+      <section class="block" id="pricing" aria-labelledby="pricing-h">
+        <h2 id="pricing-h">Pricing</h2>
+        <p class="muted">Voting is always free.</p>
+        <div class="plans">
+          <div class="card">
+            <h3><span class="stamp violet">Free</span></h3>
+            <p class="price-tag">Free</p>
+            <ul>
+              <li>3 tests a month</li>
+              <li>2–<span>3</span> openings per test</li>
+              <li>Results kept for 30 days after a test closes</li>
+            </ul>
+            <a class="btn block" href="#preview-note">Start a free test</a>
+          </div>
+          <div class="card">
+            <h3><span class="stamp lime">Creator</span></h3>
+            <p class="price-tag">US$7.99 <small>/ month</small></p>
+            <p class="hint">Price in the United States. The app shows a local price in other regions (for example £5.99 in the UK or €6.99 in the eurozone). Prices are early estimates and may change. Taxes may apply.</p>
+            <ul>
+              <li>Up to 40 tests a month</li>
+              <li>Saved result history, kept until you delete it</li>
+              <li>Private notes for each test</li>
+              <li>Export results as CSV</li>
+            </ul>
+            <a class="btn primary block" href="#preview-note">Get Creator</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section class="block" id="faq" aria-labelledby="faq-h">
+        <h2 id="faq-h">Questions</h2>
+        <div class="faq">
+          <details>
+            <summary>Do voters need an account?</summary>
+            <p>No. Voters open your private link, watch the openings and vote. They don't sign up or install anything.</p>
+          </details>
+          <details>
+            <summary>What does a viewer see?</summary>
+            <p>The test title and your two or three clips, shown in a random order as “Opening A, B, C”. Your private labels for each clip stay hidden. Viewers pick the opening that makes them most likely to keep watching and can add a short reason. They don't see the results.</p>
+          </details>
+          <details>
+            <summary>How long are uploaded clips kept?</summary>
+            <p>Clips are deleted automatically when voting closes, or <span>7</span> days after upload at the latest, whichever comes first. Clips in unpublished drafts are deleted after <span>24</span> hours. You can delete a test, or your whole account, at any time. Vote totals and comments are kept according to your plan, as described in the <a href="privacy.html">privacy notice</a>.</p>
+          </details>
+          <details>
+            <summary>Is Hook Jury predicting virality?</summary>
+            <p>No. Hook Jury shows you what the people you invited preferred. A small, informal poll isn't statistically significant and can't predict how a video will perform. Treat it as useful feedback, not a guarantee.</p>
+          </details>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site"><div class="inner">
+    <span>Hook Jury · Test the first few seconds before you post.</span>
+    <nav aria-label="Legal">
+      <a href="privacy.html">Privacy notice</a>
+      <!-- TODO(launch): add a link to /terms once a Terms of Service page exists. -->
+    </nav>
+  </div></footer>
+</body>
+</html>
