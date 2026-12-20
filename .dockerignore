@@ -1,0 +1,8 @@
+.git
+**/node_modules
+**/data
+**/.env
+hook-jury-mvp/docs
+hook-jury-mvp/test
+mvp
+
