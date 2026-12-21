@@ -31,13 +31,13 @@ src/
   routes/           account, polls (creator), vote (public), billing (+ webhook)
 config/plans.json   plan limits (editable)
 config/pricing.json regional prices (editable)
-public/             landing, app, voter page, privacy notice, sw.js, manifest, icons
+public/             landing, app, voter page, privacy notice, terms, sw.js, manifest, icons
 test/               automated tests
 ```
 
 ## Static preview (GitHub Pages)
 
-`docs/index.html` is a self-contained copy of the landing page with CSS and icon inlined and the configured plan values written in. It makes no server calls, so it can be served by GitHub Pages from the `docs/` folder. `docs/privacy.html` is the matching privacy notice. These files are generated from `public/` and `config/`, so regenerate them if you change the landing page, plans or prices. The real app serves `public/index.html`.
+`docs/index.html` is a self-contained copy of the landing page with CSS and icon inlined and the configured plan values written in. It makes no server calls, so it can be served by GitHub Pages from the `docs/` folder. `docs/privacy.html` is the matching privacy notice and `docs/terms.html` the matching Terms of Service. These files are generated from `public/` and `config/`, so regenerate them if you change the landing page, plans or prices. The real app serves `public/index.html`.
 
 ## Local setup
 
@@ -65,7 +65,7 @@ SQLite is created automatically at `DATABASE_PATH` (default `./data/hookjury.sql
 
 1. Run `npm run dev` and open http://localhost:3000 in Chrome. Service workers are allowed on `localhost` without HTTPS.
 2. In DevTools, open **Application**. Under **Manifest**, check that the icons and the installability status look right. Under **Service Workers**, confirm `sw.js` is active.
-3. Under **Cache Storage → hj-shell-v1**, only shell files should appear: `/`, `/app`, `/privacy`, `/offline`, CSS, JS and icons. Nothing under `/api/` or `/media/` and no signed URLs should ever be listed.
+3. Under **Cache Storage → hj-shell-v1**, only shell files should appear: `/`, `/app`, `/privacy`, `/terms`, `/offline`, CSS, JS and icons. Nothing under `/api/` or `/media/` and no signed URLs should ever be listed.
 4. Tick **Offline** in the Network panel and reload. Shell pages load from cache, and anything else shows the offline page.
 5. To test on a phone, expose the app over HTTPS (for example with `cloudflared tunnel` or `ngrok`), set `APP_URL` to that URL, and use **Add to Home Screen** or **Install app**.
 
@@ -130,7 +130,7 @@ To deploy, open the Render Dashboard, then **New → Blueprint**. Pick this repo
 
 ## SEO
 
-- **Public pages:** `/` and `/privacy` are server-rendered with a title, meta description, canonical link, Open Graph and Twitter tags (with absolute image URLs), and on `/` a JSON-LD graph (Organization, WebSite, WebApplication, FAQPage). See `src/seo.js`.
+- **Public pages:** `/`, `/privacy` and `/terms` are server-rendered with a title, meta description, canonical link, Open Graph and Twitter tags (with absolute image URLs), and on `/` a JSON-LD graph (Organization, WebSite, WebApplication, FAQPage). See `src/seo.js`.
 - **Generated files:** `robots.txt` and `sitemap.xml` are generated from settings.
 - **Private pages:** `/app`, `/v/*`, `/api/*` and `/media/*` always send `noindex` and are disallowed in robots.txt.
 - **Indexing is off by default.** Every response carries `X-Robots-Tag: noindex` and robots.txt is `Disallow: /`, unless `ALLOW_INDEXING=true` **and** `TEST_MODE` is off. This keeps test deployments out of search.
@@ -151,6 +151,7 @@ To deploy, open the Render Dashboard, then **New → Blueprint**. Pick this repo
 - Put the database on an encrypted volume (most managed hosts encrypt disks at rest) and back it up.
 - The retention sweeper runs inside the server every `CLEANUP_INTERVAL_MINUTES`. `npm run cleanup` runs one pass, which is useful as a cron job.
 - Replace the placeholder contact address in `public/privacy.html` before launch, and have the privacy notice reviewed for the regions you serve.
+- Fill in the `[TODO: …]` placeholders in `public/terms.html` (legal entity name, registration number, address, minimum age, liability cap, governing law) and in the matching preview copies, and have the Terms of Service reviewed by a UK solicitor before launch.
 
 ## Privacy decisions
 

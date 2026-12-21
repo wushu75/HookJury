@@ -1,9 +1,9 @@
 // Hook Jury service worker.
 // Caches ONLY the public app shell. It never caches API responses, results,
 // authenticated data or videos: those requests are not intercepted at all.
-const VERSION = 'hj-shell-v3';
+const VERSION = 'hj-shell-v4';
 const SHELL = [
-  '/', '/app', '/privacy', '/offline',
+  '/', '/app', '/privacy', '/terms', '/offline',
   '/css/app.css', '/js/common.js', '/js/app.js', '/js/landing.js', '/js/vote.js',
   '/manifest.webmanifest', '/icons/icon.svg', '/icons/icon-192.png', '/icons/icon-512.png',
 ];
