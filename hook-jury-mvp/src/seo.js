@@ -8,6 +8,7 @@ import path from 'node:path';
 const PUBLIC_PAGES = [
   { path: '/', file: 'index.html', changefreq: 'weekly', priority: '1.0' },
   { path: '/privacy', file: 'privacy.html', changefreq: 'monthly', priority: '0.3' },
+  { path: '/terms', file: 'terms.html', changefreq: 'monthly', priority: '0.3' },
 ];
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');

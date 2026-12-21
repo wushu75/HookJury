@@ -31,7 +31,7 @@ src/
   routes/           account, polls (creator), vote (public), billing (+ webhook)
 config/plans.json   plan limits (editable)
 config/pricing.json regional prices (editable)
-public/             landing, app, voter page, privacy notice, sw.js, manifest, icons
+public/             landing, app, voter page, privacy notice, terms, sw.js, manifest, icons
 test/               automated tests
 ```
 
@@ -61,7 +61,7 @@ SQLite is created automatically at `DATABASE_PATH` (default `./data/hookjury.sql
 
 1. Run `npm run dev` and open http://localhost:3000 in Chrome. Service workers are allowed on `localhost` without HTTPS.
 2. In DevTools, open **Application**. Under **Manifest**, check that the icons and the installability status look right. Under **Service Workers**, confirm `sw.js` is active.
-3. Under **Cache Storage → hj-shell-v1**, only shell files should appear: `/`, `/app`, `/privacy`, `/offline`, CSS, JS and icons. Nothing under `/api/` or `/media/` and no signed URLs should ever be listed.
+3. Under **Cache Storage → hj-shell-v1**, only shell files should appear: `/`, `/app`, `/privacy`, `/terms`, `/offline`, CSS, JS and icons. Nothing under `/api/` or `/media/` and no signed URLs should ever be listed.
 4. Tick **Offline** in the Network panel and reload. Shell pages load from cache, and anything else shows the offline page.
 5. To test on a phone, expose the app over HTTPS (for example with `cloudflared tunnel` or `ngrok`), set `APP_URL` to that URL, and use **Add to Home Screen** or **Install app**.
 
@@ -119,6 +119,7 @@ See `.env.example` for the full list with comments. In production you need at le
 - Put the database on an encrypted volume (most managed hosts encrypt disks at rest) and back it up.
 - The retention sweeper runs inside the server every `CLEANUP_INTERVAL_MINUTES`. `npm run cleanup` runs one pass, which is useful as a cron job.
 - Replace the placeholder contact address in `public/privacy.html` before launch, and have the privacy notice reviewed for the regions you serve.
+- Fill in the `[TODO: …]` placeholders in `public/terms.html` (legal entity name, registration number, address, minimum age, liability cap, governing law) and in the matching preview copies, and have the Terms of Service reviewed by a UK solicitor before launch.
 
 ## Privacy decisions
 

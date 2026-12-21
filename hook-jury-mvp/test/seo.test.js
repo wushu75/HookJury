@@ -32,6 +32,10 @@ test('with a production domain the public pages become indexable', async () => {
 
   const privacy = await request(app).get('/privacy');
   assert.match(privacy.text, /<link rel="canonical" href="https:\/\/hookjury\.example\/privacy">/);
+  const terms = await request(app).get('/terms');
+  assert.equal(terms.status, 200);
+  assert.match(terms.text, /<h1>Terms of Service<\/h1>/);
+  assert.match(terms.text, /<link rel="canonical" href="https:\/\/hookjury\.example\/terms">/);
 
   const robots = (await request(app).get('/robots.txt')).text;
   assert.match(robots, /Disallow: \/v\//);
@@ -40,6 +44,7 @@ test('with a production domain the public pages become indexable', async () => {
   const sitemap = (await request(app).get('/sitemap.xml')).text;
   assert.match(sitemap, /<loc>https:\/\/hookjury\.example\/<\/loc>/);
   assert.match(sitemap, /<loc>https:\/\/hookjury\.example\/privacy<\/loc>/);
+  assert.match(sitemap, /<loc>https:\/\/hookjury\.example\/terms<\/loc>/);
 
   // Private pages stay out of search even then.
   assert.match((await request(app).get(`/v/${'A'.repeat(43)}`)).headers['x-robots-tag'], /noindex/);

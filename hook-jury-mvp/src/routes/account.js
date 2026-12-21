@@ -23,7 +23,7 @@ export function accountRoutes({ db, cfg, storage, stripe, limiters, log }) {
 
   r.post('/signup', limiters.auth, async (req, res) => {
     const { email, password } = readCreds(req.body);
-    if (req.body?.acceptPrivacy !== true) throw new HttpError(400, 'Please accept the privacy notice to create an account.');
+    if (req.body?.acceptPrivacy !== true) throw new HttpError(400, 'Please agree to the Terms of Service and privacy notice to create an account.');
     if (db.prepare('SELECT 1 FROM users WHERE email = ?').get(email)) {
       throw new HttpError(409, 'An account with that email already exists. Try logging in.');
     }

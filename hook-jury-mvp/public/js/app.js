@@ -39,7 +39,8 @@
         signup ? h('p', { class: 'hint' }, 'At least 10 characters.') : null),
       signup ? h('div', { class: 'field' }, h('label', { class: 'check' },
         h('input', { type: 'checkbox', name: 'acceptPrivacy', required: true }),
-        h('span', {}, 'I have read the ', h('a', { href: '/privacy', target: '_blank', rel: 'noopener' }, 'privacy notice'),
+        h('span', {}, 'I agree to the ', h('a', { href: '/terms', target: '_blank', rel: 'noopener' }, 'Terms of Service'),
+          ' and have read the ', h('a', { href: '/privacy', target: '_blank', rel: 'noopener' }, 'privacy notice'),
           '. Hook Jury stores my email and the tests I create, and never sells data or uses my videos for AI training or advertising.'))) : null,
       status,
       h('button', { class: 'btn primary block', type: 'submit' }, signup ? 'Create account' : 'Log in'),
@@ -217,7 +218,8 @@
         `Your clip is stored privately and encrypted, with location and other metadata removed. It's only played through links that expire after a few minutes, to people who have your voting link. It's deleted automatically when voting closes, or ${lim.videoMaxRetentionDays} days after upload at the latest. We never use it for AI training or advertising. `,
         h('a', { href: '/privacy', target: '_blank', rel: 'noopener' }, 'Privacy notice')),
       h('div', { class: 'field' }, h('label', { class: 'check', for: 'consent' }, consent,
-        h('span', {}, 'I own this clip or have permission to upload it, everyone who appears in it agreed to being shown to voters, and I agree to it being shown to anyone who has my voting link.'))),
+        h('span', {}, 'I own this clip or have permission to upload it, everyone who appears in it agreed to being shown to voters, and I agree to it being shown to anyone who has my voting link. ',
+          h('a', { href: '/terms', target: '_blank', rel: 'noopener' }, 'Terms of Service')))),
       progress, status, btn);
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -401,7 +403,8 @@
             btn.disabled = false;
           }
         });
-        planCard.append(btn, (!p.checkoutAvailable || !priceInfo.billingEnabled) ? h('p', { class: 'hint' }, 'Upgrades are not available yet.') : null);
+        planCard.append(h('p', { class: 'hint', id: 'checkout-terms' }, `Renews monthly at ${p.display} until you cancel. Cancel any time in Manage billing. By continuing you agree to the `,
+          h('a', { href: '/terms', target: '_blank', rel: 'noopener' }, 'Terms of Service'), ', including billing and refunds.'), btn, (!p.checkoutAvailable || !priceInfo.billingEnabled) ? h('p', { class: 'hint' }, 'Upgrades are not available yet.') : null);
       } else {
         planCard.append(errorBox('Pricing could not be loaded.'));
       }

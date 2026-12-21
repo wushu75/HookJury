@@ -153,6 +153,7 @@ export function createApp({ db, cfg, storage, stripe = null, log = console, rate
   app.get('/sitemap.xml', (_req, res) => res.type('application/xml').set('Cache-Control', 'public, max-age=3600').send(sitemapXml(cfg)));
   app.get('/', seoPage('/'));
   app.get('/privacy', seoPage('/privacy'));
+  app.get('/terms', seoPage('/terms'));
   app.get('/app', page('app.html', { 'X-Robots-Tag': 'noindex' }));
   app.get('/offline', page('offline.html'));
   app.get('/v/:token', page('vote.html', { 'X-Robots-Tag': 'noindex, nofollow' }));
@@ -160,6 +161,7 @@ export function createApp({ db, cfg, storage, stripe = null, log = console, rate
   app.get(/\.html$/, (req, res, next) => {
     if (req.path === '/index.html') return res.redirect(301, '/');
     if (req.path === '/privacy.html') return res.redirect(301, '/privacy');
+    if (req.path === '/terms.html') return res.redirect(301, '/terms');
     next(new HttpError(404, 'Not found.'));
   });
   app.use(express.static(pub, {
