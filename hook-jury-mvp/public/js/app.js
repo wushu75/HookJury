@@ -391,7 +391,7 @@
       if (p) {
         planCard.append(
           h('p', { class: 'price-tag' }, `${p.display} `, h('small', { style: 'font-size:1rem' }, `${p.currency} / month`)),
-          h('p', { class: 'hint' }, p.isFallback ? 'Local pricing is not available for your region, so this is our standard price in USD.' : `Local price for ${p.regionLabel}. Taxes may be added at checkout.`));
+          h('p', { class: 'hint' }, p.isFallback ? `Same price worldwide, charged in ${p.currency}. Taxes may be added at checkout.` : `Local price for ${p.regionLabel}. Taxes may be added at checkout.`));
         const btn = h('button', { class: 'btn primary', type: 'button', disabled: !p.checkoutAvailable || !priceInfo.billingEnabled }, `Continue to secure checkout · ${p.display}/month`);
         btn.addEventListener('click', async () => {
           btn.disabled = true;

@@ -30,7 +30,7 @@ src/
   storage/          local (signed /media URLs) and S3 (presigned URLs) drivers
   routes/           account, polls (creator), vote (public), billing (+ webhook)
 config/plans.json   plan limits (editable)
-config/pricing.json regional prices (editable)
+config/pricing.json Creator price: one worldwide USD 7.99 price today, regional prices optional (editable)
 public/             landing, app, voter page, privacy notice, terms, sw.js, manifest, icons
 test/               automated tests
 ```
@@ -73,7 +73,7 @@ Hook Jury refuses to start with an `sk_live_` key, and rejects live-mode webhook
 
 1. In the Stripe Dashboard, turn on **Test mode**.
 2. **Product:** create a product called "Hook Jury Creator".
-3. **Prices:** on that product, add one **recurring, monthly** price per region. The amount and currency must match `config/pricing.json` exactly, or checkout refuses to start (this prevents charging a different price from the one shown):
+3. **Prices:** on that product, add one **recurring, monthly** price of USD 7.99 and put its ID in `STRIPE_PRICE_CREATOR_FALLBACK` (the regional rows below are only needed if you add regions back to `config/pricing.json`). The amount and currency must match `config/pricing.json` exactly, or checkout refuses to start (this prevents charging a different price from the one shown):
 
    | Env var | Amount |
    |---|---|
@@ -89,7 +89,7 @@ Hook Jury refuses to start with an `sk_live_` key, and rejects live-mode webhook
    | `STRIPE_PRICE_CREATOR_ID` | IDR 39,000 |
    | `STRIPE_PRICE_CREATOR_PH` | PHP 149.00 |
    | `STRIPE_PRICE_CREATOR_NG` | NGN 3,500 |
-   | `STRIPE_PRICE_CREATOR_FALLBACK` | USD 7.99 (used where a region has no price) |
+   | `STRIPE_PRICE_CREATOR_FALLBACK` | USD 7.99 (the single worldwide price) |
 
    Copy each `price_...` ID into `.env`. You can do this as a single Price with currency options, but separate Prices keep the config simplest. Check that Stripe supports subscriptions in each currency for your account country.
 4. **API key:** set `STRIPE_SECRET_KEY=sk_test_...` (from Developers → API keys). Never put it in `public/` or commit it.
@@ -119,7 +119,7 @@ See `.env.example` for the full list with comments. In production you need at le
 - Put the database on an encrypted volume (most managed hosts encrypt disks at rest) and back it up.
 - The retention sweeper runs inside the server every `CLEANUP_INTERVAL_MINUTES`. `npm run cleanup` runs one pass, which is useful as a cron job.
 - Replace the placeholder contact address in `public/privacy.html` before launch, and have the privacy notice reviewed for the regions you serve.
-- Fill in the `[TODO: …]` placeholders in `public/terms.html` (legal entity name, registration number, address, minimum age, liability cap, governing law) and in the matching preview copies, and have the Terms of Service reviewed by a UK solicitor before launch.
+- Fill in the `[TODO: …]` placeholders in `public/terms.html` (company name, company number and registered office, once the company is registered in England) and in the matching preview copies, and have the Terms of Service reviewed by a UK solicitor before launch.
 
 ## Privacy decisions
 

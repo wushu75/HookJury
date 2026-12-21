@@ -20,7 +20,7 @@
 
     document.getElementById('creator-price').textContent = price.display;
     document.getElementById('creator-price-note').textContent = price.isFallback
-      ? `Shown in ${price.currency}. Local pricing isn't available in your region yet. Taxes may apply.`
+      ? `Same price worldwide, charged in ${price.currency}. Taxes may apply.`
       : `Price for ${price.regionLabel}, in ${price.currency}. Taxes may apply.`;
     document.getElementById('pricing').hidden = false;
     set('[data-pricing-link]', (n) => { n.hidden = false; });

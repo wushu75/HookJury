@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import request from 'supertest';
@@ -93,11 +94,23 @@ function fakeStripe(price) {
   };
 }
 
+const REGIONAL = { PRICING_CONFIG_PATH: fileURLToPath(new URL('./fixtures/pricing-regional.json', import.meta.url)) };
+
+test('the default config charges one worldwide price of USD 7.99', async () => {
+  const { app } = makeTestApp({ env: { COUNTRY_HEADER: 'cf-ipcountry', STRIPE_PRICE_CREATOR_FALLBACK: 'price_usd' } });
+  for (const country of ['GB', 'US', 'IN', 'NG']) {
+    const res = await request(app).get('/api/billing/price').set('CF-IPCountry', country);
+    assert.equal(res.body.price.currency, 'USD');
+    assert.equal(res.body.price.unitAmount, 799);
+    assert.equal(res.body.price.display, '$7.99');
+  }
+});
+
 test('checkout uses the server-chosen regional price, never client input', async () => {
   const fs = fakeStripe({ active: true, currency: 'gbp', unit_amount: 599, recurring: { interval: 'month' } });
   const { app } = makeTestApp({
     stripe: fs,
-    env: { COUNTRY_HEADER: 'cf-ipcountry', STRIPE_PRICE_CREATOR_GB: 'price_gb_test', STRIPE_PRICE_CREATOR_FALLBACK: 'price_usd_test' },
+    env: { ...REGIONAL, COUNTRY_HEADER: 'cf-ipcountry', STRIPE_PRICE_CREATOR_GB: 'price_gb_test', STRIPE_PRICE_CREATOR_FALLBACK: 'price_usd_test' },
   });
   const price = await request(app).get('/api/billing/price').set('CF-IPCountry', 'GB');
   assert.equal(price.body.price.currency, 'GBP');
@@ -125,7 +138,7 @@ test('checkout refuses when the Stripe price does not match the displayed price'
 });
 
 test('regions without a configured price fall back to the default price', async () => {
-  const { app } = makeTestApp({ env: { COUNTRY_HEADER: 'cf-ipcountry', STRIPE_PRICE_CREATOR_FALLBACK: 'price_usd' } });
+  const { app } = makeTestApp({ env: { ...REGIONAL, COUNTRY_HEADER: 'cf-ipcountry', STRIPE_PRICE_CREATOR_FALLBACK: 'price_usd' } });
   const res = await request(app).get('/api/billing/price').set('CF-IPCountry', 'NG');
   assert.equal(res.body.price.isFallback, true);
   assert.equal(res.body.price.currency, 'USD');
@@ -133,7 +146,7 @@ test('regions without a configured price fall back to the default price', async 
 });
 
 test('the country header is ignored unless configured as trusted', async () => {
-  const { app } = makeTestApp({ env: { STRIPE_PRICE_CREATOR_IN: 'price_in', STRIPE_PRICE_CREATOR_FALLBACK: 'price_usd' } });
+  const { app } = makeTestApp({ env: { ...REGIONAL, STRIPE_PRICE_CREATOR_IN: 'price_in', STRIPE_PRICE_CREATOR_FALLBACK: 'price_usd' } });
   const res = await request(app).get('/api/billing/price').set('CF-IPCountry', 'IN');
   assert.equal(res.body.price.currency, 'USD');
 });

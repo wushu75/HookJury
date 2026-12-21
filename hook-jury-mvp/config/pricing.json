@@ -1,25 +1,12 @@
 {
-  "_comment": "Creator plan regional prices (monthly). These are hypotheses, not final prices. unitAmount is in the currency's minor unit, exactly as in the matching Stripe Price (e.g. 799 = USD 7.99). priceIdEnv names the environment variable that holds the Stripe Price ID. Edit freely; restart the server to apply. Checkout refuses to start if the Stripe Price does not match the amount and currency shown here.",
+  "_comment": "Creator plan monthly price. HookJury currently charges one worldwide price: everyone gets the fallback price (USD 7.99). unitAmount is in the currency's minor unit, exactly as in the matching Stripe Price (799 = USD 7.99). priceIdEnv names the environment variable that holds the Stripe Price ID. To add regional prices later, add entries to regions (see test/fixtures/pricing-regional.json for the format) and update the Terms of Service. Edit freely; restart the server to apply. Checkout refuses to start if the Stripe Price does not match the amount and currency shown here.",
   "interval": "month",
   "fallback": {
     "id": "FALLBACK",
-    "label": "Other countries",
+    "label": "Worldwide",
     "currency": "USD",
     "unitAmount": 799,
     "priceIdEnv": "STRIPE_PRICE_CREATOR_FALLBACK"
   },
-  "regions": [
-    { "id": "US", "label": "United States", "countries": ["US"], "currency": "USD", "unitAmount": 799, "priceIdEnv": "STRIPE_PRICE_CREATOR_US" },
-    { "id": "CA", "label": "Canada", "countries": ["CA"], "currency": "CAD", "unitAmount": 1099, "priceIdEnv": "STRIPE_PRICE_CREATOR_CA" },
-    { "id": "GB", "label": "United Kingdom", "countries": ["GB"], "currency": "GBP", "unitAmount": 599, "priceIdEnv": "STRIPE_PRICE_CREATOR_GB" },
-    { "id": "EU", "label": "Eurozone", "countries": ["AT","BE","BG","HR","CY","EE","FI","FR","DE","GR","IE","IT","LV","LT","LU","MT","NL","PT","SK","SI","ES"], "currency": "EUR", "unitAmount": 699, "priceIdEnv": "STRIPE_PRICE_CREATOR_EU" },
-    { "id": "AU", "label": "Australia", "countries": ["AU"], "currency": "AUD", "unitAmount": 1299, "priceIdEnv": "STRIPE_PRICE_CREATOR_AU" },
-    { "id": "BR", "label": "Brazil", "countries": ["BR"], "currency": "BRL", "unitAmount": 2490, "priceIdEnv": "STRIPE_PRICE_CREATOR_BR" },
-    { "id": "MX", "label": "Mexico", "countries": ["MX"], "currency": "MXN", "unitAmount": 7900, "priceIdEnv": "STRIPE_PRICE_CREATOR_MX" },
-    { "id": "ZA", "label": "South Africa", "countries": ["ZA"], "currency": "ZAR", "unitAmount": 8900, "priceIdEnv": "STRIPE_PRICE_CREATOR_ZA" },
-    { "id": "IN", "label": "India", "countries": ["IN"], "currency": "INR", "unitAmount": 24900, "priceIdEnv": "STRIPE_PRICE_CREATOR_IN" },
-    { "id": "ID", "label": "Indonesia", "countries": ["ID"], "currency": "IDR", "unitAmount": 3900000, "priceIdEnv": "STRIPE_PRICE_CREATOR_ID" },
-    { "id": "PH", "label": "Philippines", "countries": ["PH"], "currency": "PHP", "unitAmount": 14900, "priceIdEnv": "STRIPE_PRICE_CREATOR_PH" },
-    { "id": "NG", "label": "Nigeria", "countries": ["NG"], "currency": "NGN", "unitAmount": 350000, "priceIdEnv": "STRIPE_PRICE_CREATOR_NG" }
-  ]
+  "regions": []
 }
